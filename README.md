@@ -72,16 +72,16 @@ TypeScript · Next.js · Supabase　 [Source ↗](https://github.com/notharshagi
 
 ![Contribution calendar and monthly totals](generated/github-activity.svg)
 
-486 contributions · 1 day current streak · 6 day longest streak
+524 contributions · 1 day current streak · 6 day longest streak
 
-405 commits · 20 pull requests · 2 reviews · 0 issues
+441 commits · 20 pull requests · 2 reviews · 0 issues
 
 ### Recent pushes
 
+- [progress-tracker](https://github.com/notharshagithub/progress-tracker) · 2026-12-16
+- [scaler-sub](https://github.com/notharshagithub/scaler-sub) · 2026-12-16
 - [mac-dock](https://github.com/notharshagithub/mac-dock) · 2026-12-16
 - [cvass2](https://github.com/notharshagithub/cvass2) · 2026-11-02
-- [devops-final](https://github.com/notharshagithub/devops-final) · 2026-10-27
-- [cpp-final](https://github.com/notharshagithub/cpp-final) · 2026-10-16
 
 [All repositories](https://github.com/notharshagithub?tab=repositories)
 

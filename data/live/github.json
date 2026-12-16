@@ -1,17 +1,17 @@
 {
   "source": "github",
-  "fetched_at": "2026-12-16T10:52:24+00:00",
+  "fetched_at": "2026-12-16T17:00:07+00:00",
   "stale": false,
   "error": null,
   "data": {
-    "public_repositories": 58,
+    "public_repositories": 60,
     "repositories": [
       {
         "nameWithOwner": "notharshagithub/notharshagithub",
         "name": "notharshagithub",
         "description": "Config files for my GitHub profile.",
         "url": "https://github.com/notharshagithub/notharshagithub",
-        "pushedAt": "2026-12-16T10:52:06Z",
+        "pushedAt": "2026-12-16T16:59:53Z",
         "updatedAt": "2026-11-03T13:30:53Z",
         "homepageUrl": "https://github.com/notharshagithub",
         "isFork": false,
@@ -36,9 +36,111 @@
         "languages": {
           "edges": [
             {
-              "size": 57453,
+              "size": 58644,
               "node": {
                 "name": "Python"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/progress-tracker",
+        "name": "progress-tracker",
+        "description": null,
+        "url": "https://github.com/notharshagithub/progress-tracker",
+        "pushedAt": "2026-12-16T16:55:30Z",
+        "updatedAt": "2026-12-16T11:42:02Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 67245,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 15986,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 8243,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 5609,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/scaler-sub",
+        "name": "scaler-sub",
+        "description": null,
+        "url": "https://github.com/notharshagithub/scaler-sub",
+        "pushedAt": "2026-12-16T11:12:04Z",
+        "updatedAt": "2026-12-16T11:04:21Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 120892,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 62580,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 15889,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 9661,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 2250,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 110,
+              "node": {
+                "name": "Shell"
               }
             }
           ]
@@ -2182,12 +2284,12 @@
       }
     ],
     "activity": {
-      "totalCommitContributions": 405,
+      "totalCommitContributions": 441,
       "totalPullRequestContributions": 20,
       "totalPullRequestReviewContributions": 2,
       "totalIssueContributions": 0,
       "contributionCalendar": {
-        "totalContributions": 486,
+        "totalContributions": 524,
         "weeks": [
           {
             "contributionDays": [
@@ -4236,7 +4338,7 @@
               },
               {
                 "date": "2026-12-16",
-                "contributionCount": 15,
+                "contributionCount": 53,
                 "weekday": 3
               }
             ]
