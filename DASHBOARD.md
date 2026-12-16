@@ -9,11 +9,11 @@ PYTHONPATH=src python3 -m profile_dashboard
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The hero, dock, AETHER and TaskBoard use pre-rendered, single-play GIFs with static SVG links underneath. To rebuild motion artwork, install ImageMagick and the GDK Pixbuf SVG thumbnailer and run `python3 scripts/build_motion.py` before rebuilding the README. Pass card names to rebuild only those GIFs, for example `python3 scripts/build_motion.py aether taskboard`. The daily refresh reuses these committed GIFs.
+The hero, dock, AETHER, Signal and TaskBoard use pre-rendered, looping GIFs with static SVG links underneath. To rebuild motion artwork, install ImageMagick and the GDK Pixbuf SVG thumbnailer and run `python3 scripts/build_motion.py` before rebuilding the README. Pass card names to rebuild only those GIFs, for example `python3 scripts/build_motion.py aether taskboard`. The daily refresh reuses these committed GIFs.
 
 Edit the JSON files under `config/` to change profile copy, projects, capabilities, contribution links and design tokens. The generator writes the README and assets. It uses the standard library and has no third-party Python dependencies.
 
-The refresh workflow uses GitHub’s GraphQL API, the Codeforces public API and a best-effort LeetCode public GraphQL endpoint. Each snapshot records source, timestamp, stale status and a safe error category. Provider failures preserve the last verified values. Missing fields render as unavailable. The contribution animation is opt-in through a text link, with a static contribution trail shown by default.
+The refresh workflow uses GitHub’s GraphQL API, the Codeforces public API and a best-effort LeetCode public GraphQL endpoint. Each snapshot records source, timestamp, stale status and a safe error category. Provider failures preserve the last verified values. Missing fields render as unavailable. Motion panels include reduced-motion alternatives.
 
 Validation runs on the feature branch and pull requests. A feature-branch push that changes the generator, its configuration or refresh workflow can refresh the feature preview. The daily schedule uses the default branch after authorized rollout. A profile repository’s own Actions token is sufficient for the intended public data collection. Use the same restricted scope for any manual `--refresh` whose results may be committed. Keep token values out of the repository and terminal output.
 

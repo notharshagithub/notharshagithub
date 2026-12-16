@@ -1,0 +1,78 @@
+"""Full-width motion panels. Body copy lives in the README for native scaling."""
+import math
+
+from .design import Card
+
+
+def panel(design, title, accent, height):
+    card = Card(design, title, height, accent, panel=False)
+    field = card.gradient("night", [("0%", "#090e21", 1), ("100%", "#191741", 1)])
+    glow = card.gradient("light", [("0%", accent, .32), ("100%", accent, 0)], radial=True)
+    card.rect(1, 1, 878, height - 2, field, 24, "border")
+    card.shape("ellipse", cx=665, cy=height/2, rx=210, ry=height/2, fill=glow)
+    return card
+
+
+def banner(design, profile, phase=0):
+    card = panel(design, profile["name"], "violet", 326)
+    ribbon = card.gradient("silk", [("0%", "mint", 1), ("43%", "#749aff", 1),
+                                    ("72%", "#bc80ff", 1), ("100%", "rose", 1)])
+    for i in range(24):
+        points = []
+        for x in range(440, 875, 5):
+            u = (x - 440) / 430
+            t = math.tau * u + phase
+            y = 163 + 61 * math.sin(t + i * .066) + (i-12) * 4.6 * math.cos(t * 2 - i * .028)
+            points.append(f"{x},{y:.1f}")
+        card.shape("polyline", points=" ".join(points), fill="none", stroke=ribbon,
+                   stroke_width=1.65, opacity=.34 + .6 * i / 24)
+    card.tag(profile["role"], 42, 70, "mint")
+    card.text(profile["name"], 40, 151, 49, weight=700)
+    card.text("Builder · Problem solver", 42, 205, 25, "secondary")
+    card.text("@" + profile["github"], 42, 271, 20, "violet", mono=True)
+    return card
+
+
+def showcase(design, item, phase=0):
+    slug = item["id"]
+    accent = {"dock":"mint", "aether":"blue", "taskboard":"gold", "signal":"rose"}[slug]
+    card = panel(design, item["name"], accent, 206)
+    card.tag(item["category"], 38, 74)
+    card.text(item["name"], 36, 137, 36, weight=700)
+    t = math.tau * phase
+    if slug == "dock":
+        card.rect(460, 90, 382, 72, "#283458", 22, "#697aab")
+        for i, color in enumerate(("blue", "mint", "violet", "rose", "gold", "blue")):
+            lift = math.exp(-1.6 * (i - 2.5 + 2.5 * math.cos(t)) ** 2)
+            x, y = 501 + i * 60, 126 - 34 * lift
+            half = 21 + 10 * lift
+            card.rect(x-half, y-half, half*2, half*2, color, 12)
+            card.text((">", "◇", "+", "○", "=", "⌁")[i], x, y+8, 25, "background", 700, anchor="middle")
+    elif slug == "aether":
+        for i in range(5):
+            y = 39 + 32*i
+            for side in (-1, 1):
+                x = 650 + side*158
+                card.line(x, y, 650, 103, "#546590")
+                card.shape("circle", cx=x, cy=y, r=6, fill="blue")
+                p = (phase*2 + i*.19) % 1
+                if side == 1:
+                    p = 1-p
+                card.shape("circle", cx=x+(650-x)*p, cy=y+(103-y)*p, r=5, fill="mint")
+        card.rect(616, 69, 68, 68, "raised", 17, "blue")
+        for y in (88, 101, 114):
+            card.rect(631, y, 38, 5, "mint", 2)
+    elif slug == "taskboard":
+        for i, label in enumerate(("Build", "Scan", "Deploy")):
+            x = 512 + 138*i
+            if i < 2:
+                card.line(x, 87, x+138, 87, "muted")
+            color = ("blue", "gold", "mint")[i]
+            card.shape("circle", cx=x, cy=87, r=29, fill="background", stroke=color, stroke_width=2)
+            card.shape("circle", cx=x, cy=87, r=9+11*max(0,math.cos(t-i*math.tau/3)), fill=color)
+            card.text(label, x, 158, 20, "secondary", anchor="middle")
+    else:
+        for i in range(20):
+            height = 25 + 93 * (.5 + .5*math.sin(i*.49-t)) * (.7+.3*math.sin(i*4))
+            card.rect(477+i*18, 163-height, 11, height, "rose" if i%4 else "violet", 5)
+    return card

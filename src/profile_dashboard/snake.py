@@ -28,6 +28,7 @@ def animation(path, weeks):
         return
     palette = bytes.fromhex("".join(COLORS + ("b1ffec", "f4f7ff")))
     data = bytearray(b"GIF89a" + pack("<HHBBB", WIDTH, HEIGHT, 0xF2, 0, 0) + palette)
+    data.extend(bytes.fromhex("21ff0b") + b"NETSCAPE2.0" + bytes.fromhex("0301000000"))
     for frame in range(len(weeks) + 4):
         pixels = bytearray(WIDTH * HEIGHT)
         for col, week in enumerate(weeks):

@@ -11,8 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from profile_dashboard.config import load
-from profile_dashboard.render import ANIMATED_PROJECTS, project
-from profile_dashboard.visuals import dock, hero
+from profile_dashboard.art import banner, showcase
 
 
 def build(destination, draw, positions):
@@ -30,11 +29,11 @@ def build(destination, draw, positions):
         subprocess.run(["convert", *samples, "+append", "+dither", "-colors", "255", palette], check=True)
         timeline = [
             arg for i, frame in enumerate(frames)
-            for arg in ("-delay", "150" if i + 1 == len(frames) else "10", frame)
+            for arg in ("-delay", "8", frame)
         ]
         subprocess.run([
             "convert", *timeline, "+dither", "-remap", palette, "-layers", "Optimize",
-            "-loop", "1", destination,
+            "-loop", "0", destination,
         ], check=True)
 
 
@@ -47,14 +46,11 @@ def main():
     design, profile = settings["design"], settings["profile"]
     projects = {item["id"]: item for item in settings["projects"]}
     generated = ROOT / "generated"
-    animations = {
-        "hero": (lambda phase: hero(design, profile, phase), [math.tau * i / 41 for i in range(42)]),
-        "dock": (lambda phase: dock(design, projects["dock"], phase),
-                 [3 * (1 - math.cos(math.tau * i / 36)) for i in range(37)]),
-    }
-    for name in ANIMATED_PROJECTS:
-        positions = [i / 32 for i in range(33)]
-        animations[name] = (lambda phase, name=name: project(design, projects[name], phase), positions)
+    phases = [i / 48 for i in range(48)]
+    animations = {"hero": (lambda phase: banner(design, profile, phase * math.tau), phases)}
+    for name, item in projects.items():
+        if "featured" in item["sections"]:
+            animations[name] = (lambda phase, item=item: showcase(design, item, phase), phases)
 
     for name in requested or animations:
         if name not in animations:
