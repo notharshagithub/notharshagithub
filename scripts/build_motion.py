@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from profile_dashboard.config import load
-from profile_dashboard.art import banner, showcase
+from profile_dashboard.art import banner, showcase, section_art
 
 
 def build(destination, draw, positions):
@@ -48,6 +48,8 @@ def main():
     generated = ROOT / "generated"
     phases = [i / 48 for i in range(48)]
     animations = {"hero": (lambda phase: banner(design, profile, phase * math.tau), phases)}
+    for section in ("systems", "tools"):
+        animations[section] = (lambda phase, section=section: section_art(design, section, phase), phases)
     for name, item in projects.items():
         if "featured" in item["sections"]:
             animations[name] = (lambda phase, item=item: showcase(design, item, phase), phases)

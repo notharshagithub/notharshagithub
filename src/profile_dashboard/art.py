@@ -76,3 +76,24 @@ def showcase(design, item, phase=0):
             height = 25 + 93 * (.5 + .5*math.sin(i*.49-t)) * (.7+.3*math.sin(i*4))
             card.rect(477+i*18, 163-height, 11, height, "rose" if i%4 else "violet", 5)
     return card
+
+
+def section_art(design, name, phase=0):
+    systems = name == "systems"
+    title = "Systems & backend" if systems else "Skills & tools"
+    card = panel(design, title, "blue" if systems else "rose", 134)
+    card.text(title, 36, 80, 36, weight=700)
+    colors = ("mint", "blue", "violet", "rose", "gold")
+    for i, color in enumerate(colors):
+        x = 510 + 73 * i
+        if systems:
+            if i < 4:
+                card.line(x, 67, x+73, 67, "muted")
+                card.shape("circle", cx=x+73*phase, cy=67, r=4, fill=color)
+            card.rect(x-18, 49, 36, 36, "raised", 10, color)
+            card.shape("circle", cx=x, cy=67, r=6, fill=color)
+        else:
+            y = 67 + 13 * math.sin(math.tau * phase + i)
+            card.rect(x-29, y-29, 58, 58, "raised", 16, color)
+            card.text(("<>", "{}", "//", "#", ">_")[i], x, y+8, 24, color, 700, mono=True, anchor="middle")
+    return card

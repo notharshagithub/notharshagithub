@@ -1,4 +1,4 @@
-from .activity import contribution_stats, recent_repositories
+from .activity import contribution_stats
 
 
 def write(root, config, snapshots, has_animation):
@@ -28,8 +28,11 @@ def write(root, config, snapshots, has_animation):
         url = github + "/" + item["repo"]
         static = f"generated/projects/{slug}.svg"
         if "systems" in item["sections"]:
-            systems.append(f'| [{item["name"]}]({url}) | {item["points"][0]} '
-                           f'[Diagram]({static}) |')
+            systems.append(
+                f'<strong><a href="{url}">{item["name"]} ↗</a></strong>'
+                f'<p>{item["summary"]}</p><p>{item["points"][0]}</p>'
+                f'<a href="{static}">View architecture →</a>'
+            )
         if "featured" not in item["sections"]:
             continue
         motion(slug, item["name"], static, url)
@@ -37,10 +40,16 @@ def write(root, config, snapshots, has_animation):
                       " · ".join(item["stack"]) + f"　 [Source ↗]({url}) · [Details]({static})"
                       + (f" · [Install guide]({url}/blob/main/docs/GUIDE.md)" if slug == "dock" else ""), ""])
 
-    lines.extend(["## Systems and backend engineering", "", "| Project | Design |", "|---|---|", *systems, "",
-                  "## Technical capabilities", "", "| Area | Tools and technologies |", "|---|---|"])
-    for group, items in config["skills"].items():
-        lines.append(f'| **{group}** | {", ".join(items)} |')
+    motion("systems", "Systems and backend", "generated/systems.svg", github + "?tab=repositories")
+    lines.append('<table width="100%">')
+    for start in range(0, len(systems), 2):
+        cells = [f'<td width="50%" valign="top">{cell}</td>' for cell in systems[start:start+2]]
+        lines.append("<tr>" + "".join(cells) + "</tr>")
+    lines.extend(["</table>", ""])
+    motion("tools", "Skills and tools", "generated/tools.svg", "generated/skills.svg")
+    for index, (group, tools) in enumerate(config["skills"].items()):
+        icon = f'<img src="generated/icons/{index}.svg" width="22" align="absmiddle" alt="">'
+        lines.extend([f'{icon} **{group}**<br>', " ".join(f"`{tool}`" for tool in tools), ""])
 
     lines.extend(["", "## GitHub activity", "", "![Contribution calendar and monthly totals](generated/github-activity.svg)", ""])
     data = snapshots["github"]["data"]
@@ -54,31 +63,7 @@ def write(root, config, snapshots, has_animation):
                       f'{activity["totalPullRequestContributions"]:,} pull requests · '
                       f'{activity["totalPullRequestReviewContributions"]:,} reviews · '
                       f'{activity["totalIssueContributions"]:,} issues', ""])
-    lines.extend(["### Recent pushes", ""])
-    for repo in recent_repositories(data.get("repositories", []), profile["github"])[:4]:
-        lines.append(f'- [{repo["name"]}](https://github.com/{repo["nameWithOwner"]}) · {repo["pushedAt"][:10]}')
-    lines.extend(["", f"[All repositories]({github}?tab=repositories)", "", "### External contributions", ""])
-    for entry in config["contributions"]:
-        url = f'https://github.com/{entry["repo"]}/pull/{entry["number"]}'
-        lines.append(f'- **{entry["status"]}** · [{entry["title"]} #{entry["number"]}]({url}) — {entry["summary"]}')
-
-    lines.extend(["", "## Competitive programming", "", "| Codeforces | LeetCode |", "|---|---|",
-                  f'| [@{profile["codeforces"]}](https://codeforces.com/profile/{profile["codeforces"]}) '
-                  f'| [@{profile["leetcode"]}](https://leetcode.com/u/{profile["leetcode"]}/) |'])
-    cf, lc = snapshots["codeforces"], snapshots["leetcode"]
-
-    def metric(snapshot, key, label):
-        number = snapshot["data"].get(key)
-        return f"**{number}** {label}" if number is not None else f"{label} unavailable"
-
-    for left, right in [(("rating", "rating"), ("solved_total", "solved")),
-                        (("max_rating", "peak rating"), ("easy", "easy")),
-                        (("contest_count", "rated contests"), ("medium", "medium")),
-                        (("rank", "rank"), ("hard", "hard"))]:
-        lines.append(f"| {metric(cf, *left)} | {metric(lc, *right)} |")
-    stamps = [("Cached " if s["stale"] else "") + (s["fetched_at"] or "Unavailable")[:10] for s in (cf, lc)]
-    lines.extend([f'| {stamps[0]} | {stamps[1]} |', "",
-                  "[Rating history](generated/codeforces.svg) · [LeetCode contest snapshot](generated/leetcode.svg)", "",
+    lines.extend([f"[All repositories]({github}?tab=repositories)", "",
                   "## Current focus", "", " · ".join(profile["focus"]), "", "### Contribution trail", ""])
     if has_animation:
         lines.extend(['<picture><source media="(prefers-reduced-motion: reduce)" srcset="generated/snake.svg">'

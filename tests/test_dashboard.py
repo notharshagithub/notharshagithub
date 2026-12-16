@@ -76,8 +76,11 @@ class DashboardTests(unittest.TestCase):
         self.build({name: collect.cached(self.root / "data", name)
                     for name in ("github", "codeforces", "leetcode")})
         document = (self.root / "README.md").read_text()
-        for part in ("portfolio-new-psi-snowy-30", "linkedin.com", "leetcode.com", "codeforces.com", "mac-dock"):
+        for part in ("portfolio-new-psi-snowy-30", "linkedin.com", "AETHER", "Signal", "mac-dock"):
             self.assertIn(part, document)
+        for removed in ("TaskBoard", "devops-final", "Recent pushes", "External contributions",
+                        "Competitive programming", "LeetCode", "Codeforces"):
+            self.assertNotIn(removed, document)
         self.assertNotIn("snake.gif", document)
         for name in ("leetcode", "codeforces"):
             svg = (self.root / "generated" / f"{name}.svg").read_text()

@@ -18,40 +18,45 @@ A multithreaded HTTP/1.1 server for chat and media on a local network. Server-Se
 
 Python · Sockets · Server-Sent Events　 [Source ↗](https://github.com/notharshagithub/AETHER) · [Details](generated/projects/aether.svg)
 
-<a href="https://github.com/notharshagithub/devops-final"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/taskboard.svg">  <img width="100%" src="generated/taskboard-motion.gif" alt="TaskBoard"></picture></a>
-
-A task manager with a tested API and a container-to-Kubernetes delivery pipeline. The delivery path includes CI, image scanning, Helm and observability.
-
-FastAPI · PostgreSQL · React · Kubernetes　 [Source ↗](https://github.com/notharshagithub/devops-final) · [Details](generated/projects/taskboard.svg)
-
 <a href="https://github.com/notharshagithub/Signal"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/signal.svg">  <img width="100%" src="generated/signal-motion.gif" alt="Signal Intelligence"></picture></a>
 
 A document analysis workflow for SEC filings and earnings-call transcripts. Sections, metrics and comparisons are surfaced in the analysis interface.
 
 TypeScript · Next.js · Supabase　 [Source ↗](https://github.com/notharshagithub/Signal) · [Details](generated/projects/signal.svg)
 
-## Systems and backend engineering
+<a href="https://github.com/notharshagithub?tab=repositories"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/systems.svg">  <img width="100%" src="generated/systems-motion.gif" alt="Systems and backend"></picture></a>
 
-| Project | Design |
-|---|---|
-| [AETHER](https://github.com/notharshagithub/AETHER) | Server-Sent Events stream updates to clients. [Diagram](generated/projects/aether.svg) |
-| [Distributed Cache](https://github.com/notharshagithub/distributed_cache) | Modulo routing is implemented. Consistent hashing and alternate eviction policies are design extensions. [Diagram](generated/projects/cache.svg) |
-| [Search Typeahead](https://github.com/notharshagithub/search-typeahead-system) | An Express gateway routes cache requests and falls back to indexed SQLite. [Diagram](generated/projects/typeahead.svg) |
-| [Rate Limiting](https://github.com/notharshagithub/rateLimiter) | A registry selects the policy at the outbound gateway. [Diagram](generated/projects/limiter.svg) |
-| [RideShare](https://github.com/notharshagithub/RideShare) | Spring Security handles JWT authentication. [Diagram](generated/projects/rides.svg) |
+<table width="100%">
+<tr><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/distributed_cache">Distributed Cache ↗</a></strong><p>A Java cache design with pluggable routing and LRU eviction.</p><p>Modulo routing is implemented. Consistent hashing and alternate eviction policies are design extensions.</p><a href="generated/projects/cache.svg">View architecture →</a></td><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/search-typeahead-system">Search Typeahead ↗</a></strong><p>An autocomplete service with a containerized multi-node cache.</p><p>An Express gateway routes cache requests and falls back to indexed SQLite.</p><a href="generated/projects/typeahead.svg">View architecture →</a></td></tr>
+<tr><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/rateLimiter">Rate Limiting ↗</a></strong><p>Fixed- and sliding-window policies for metering calls to external APIs.</p><p>A registry selects the policy at the outbound gateway.</p><a href="generated/projects/limiter.svg">View architecture →</a></td><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/RideShare">RideShare ↗</a></strong><p>Ride request and acceptance flows with passenger and driver roles.</p><p>Spring Security handles JWT authentication.</p><a href="generated/projects/rides.svg">View architecture →</a></td></tr>
+</table>
 
-## Technical capabilities
+<a href="generated/skills.svg"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/tools.svg">  <img width="100%" src="generated/tools-motion.gif" alt="Skills and tools"></picture></a>
 
-| Area | Tools and technologies |
-|---|---|
-| **Languages** | C++, Java, Python, Go, TypeScript, JavaScript |
-| **Backend & APIs** | Spring, Spring Boot, Node.js, Express.js, FastAPI, REST APIs, GraphQL |
-| **Frontend** | HTML5, CSS3, React, Bootstrap, Tailwind CSS, Vite |
-| **Data & databases** | MongoDB, MySQL, PostgreSQL, SQLite, Firebase, Supabase, Redis |
-| **Systems & infrastructure** | Linux, Docker, Kubernetes, Kafka, Google Cloud |
-| **AI & data** | NumPy, Pandas, SciPy, Matplotlib, Scikit-learn, PyTorch, TensorFlow, MLflow |
-| **Developer tooling** | Git, GitHub, GitLab CI, Postman, Nodemon, Vercel, Netlify, Render |
-| **Design & productivity** | Notion, Canva, Adobe, Framer |
+<img src="generated/icons/0.svg" width="22" align="absmiddle" alt=""> **Languages**<br>
+`C++` `Java` `Python` `Go` `TypeScript` `JavaScript`
+
+<img src="generated/icons/1.svg" width="22" align="absmiddle" alt=""> **Backend & APIs**<br>
+`Spring` `Spring Boot` `Node.js` `Express.js` `FastAPI` `REST APIs` `GraphQL`
+
+<img src="generated/icons/2.svg" width="22" align="absmiddle" alt=""> **Frontend**<br>
+`HTML5` `CSS3` `React` `Bootstrap` `Tailwind CSS` `Vite`
+
+<img src="generated/icons/3.svg" width="22" align="absmiddle" alt=""> **Data & databases**<br>
+`MongoDB` `MySQL` `PostgreSQL` `SQLite` `Firebase` `Supabase` `Redis`
+
+<img src="generated/icons/4.svg" width="22" align="absmiddle" alt=""> **Systems & infrastructure**<br>
+`Linux` `Docker` `Kubernetes` `Kafka` `Google Cloud`
+
+<img src="generated/icons/5.svg" width="22" align="absmiddle" alt=""> **AI & data**<br>
+`NumPy` `Pandas` `SciPy` `Matplotlib` `Scikit-learn` `PyTorch` `TensorFlow` `MLflow`
+
+<img src="generated/icons/6.svg" width="22" align="absmiddle" alt=""> **Developer tooling**<br>
+`Git` `GitHub` `GitLab CI` `Postman` `Nodemon` `Vercel` `Netlify` `Render`
+
+<img src="generated/icons/7.svg" width="22" align="absmiddle" alt=""> **Design & productivity**<br>
+`Notion` `Canva` `Adobe` `Framer`
+
 
 ## GitHub activity
 
@@ -61,38 +66,11 @@ TypeScript · Next.js · Supabase　 [Source ↗](https://github.com/notharshagi
 
 443 commits · 20 pull requests · 2 reviews · 0 issues
 
-### Recent pushes
-
-- [progress-tracker](https://github.com/notharshagithub/progress-tracker) · 2026-12-16
-- [scaler-sub](https://github.com/notharshagithub/scaler-sub) · 2026-12-16
-- [mac-dock](https://github.com/notharshagithub/mac-dock) · 2026-12-16
-- [cvass2](https://github.com/notharshagithub/cvass2) · 2026-11-02
-
 [All repositories](https://github.com/notharshagithub?tab=repositories)
-
-### External contributions
-
-- **Merged** · [Signal #2](https://github.com/ThereIsSomething/Signal/pull/2) — Integrated the landing page and moved the dashboard to /dashboard.
-- **Merged** · [Food Waste Management #4](https://github.com/Prasannajaga/food-waste-management/pull/4) — Set up Sequelize and PostgreSQL.
-- **Open** · [Social Media A #23](https://github.com/mrinal1224/Social-Media-A/pull/23) — Proposed a comment feature.
-- **Closed without merge** · [Excel Clone #52](https://github.com/Scaler-Innovation-Labs/Excel_Clone_SST_OS/pull/52) — Proposed formatting and cell-clear controls.
-
-## Competitive programming
-
-| Codeforces | LeetCode |
-|---|---|
-| [@_harsha](https://codeforces.com/profile/_harsha) | [@bdvktoLDNu](https://leetcode.com/u/bdvktoLDNu/) |
-| **937** rating | **330** solved |
-| **937** peak rating | **96** easy |
-| **4** rated contests | **205** medium |
-| **newbie** rank | **29** hard |
-| 2026-12-16 | 2026-12-16 |
-
-[Rating history](generated/codeforces.svg) · [LeetCode contest snapshot](generated/leetcode.svg)
 
 ## Current focus
 
-Scalable backend patterns and system design · Distributed systems and caching · Competitive programming · Open-source engineering · AI-assisted developer tooling
+Scalable backend patterns and system design · Distributed systems and caching · Open-source engineering · AI-assisted developer tooling
 
 ### Contribution trail
 

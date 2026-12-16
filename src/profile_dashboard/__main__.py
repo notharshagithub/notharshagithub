@@ -18,7 +18,7 @@ def main():
             ("leetcode", collect.leetcode, profile["leetcode"]),
         )
         snapshots = {
-            name: collect.snapshot(args.root / "data", name, lambda: collector(handle), args.refresh)
+            name: collect.snapshot(args.root / "data", name, lambda: collector(handle), args.refresh and name == "github")
             for name, collector, handle in sources
         }
         weeks = render.render(args.root, settings, snapshots)

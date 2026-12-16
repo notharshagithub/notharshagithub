@@ -1,6 +1,7 @@
 from .activity import contribution_stats, language_breakdown, recent_repositories
 from .design import FULL, TILE, Card, wrapped
 from .snake import animation
+from .art import section_art
 from .visuals import deployment_path, dock, hero, lan_traffic, project_flow
 
 ANIMATED_PROJECTS = {"aether": lan_traffic, "taskboard": deployment_path}
@@ -230,6 +231,15 @@ def render(root, config, snapshots):
 
     for item in config["projects"]:
         cards["projects/" + item["id"]] = project(design, item)
+    for section in ("systems", "tools"):
+        cards[section] = section_art(design, section)
+    colors = ("mint", "blue", "rose", "gold", "violet")
+    symbols = ("<>", "{}", "//", "DB", ">_", "AI", "#", "+")
+    for index, group in enumerate(config["skills"]):
+        icon = Card(design, group, 880, panel=False)
+        icon.rect(0, 0, 880, 880, colors[index % len(colors)], 210)
+        icon.text(symbols[index % len(symbols)], 440, 590, 460, "background", 700, mono=True, anchor="middle")
+        cards[f"icons/{index}"] = icon
     generated = root / "generated"
     for name, card in cards.items():
         card.write(generated / (name + ".svg"))

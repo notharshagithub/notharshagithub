@@ -26,8 +26,7 @@
     "name": "AETHER",
     "category": "Network programming",
     "sections": [
-      "featured",
-      "systems"
+      "featured"
     ],
     "summary": "A multithreaded HTTP/1.1 server for chat and media on a local network.",
     "points": [
@@ -44,9 +43,7 @@
     "repo": "devops-final",
     "name": "TaskBoard",
     "category": "Application delivery",
-    "sections": [
-      "featured"
-    ],
+    "sections": [],
     "summary": "A task manager with a tested API and a container-to-Kubernetes delivery pipeline.",
     "points": [
       "The delivery path includes CI, image scanning, Helm and observability."
