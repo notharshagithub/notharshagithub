@@ -103,6 +103,9 @@ Spring Security handles JWT authentication.
 
 ![Public repository metrics and the past-year contribution calendar](generated/github-activity.svg)
 
+480 contributions in the displayed year · 1 day current streak · 6 day longest streak
+GitHub reported 399 commits, 20 pull requests, 2 reviews and 0 issues in the window.
+
 [Explore GitHub repositories](https://github.com/notharshagithub?tab=repositories)
 
 ## Competitive programming
@@ -140,6 +143,8 @@ Spring Security handles JWT authentication.
 ## Contribution snake
 
 ![Static contribution trail](generated/snake.svg)
+
+[Open the contribution snake animation](generated/snake.gif)
 
 ## Contact
 
