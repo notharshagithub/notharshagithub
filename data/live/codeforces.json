@@ -1,0 +1,31 @@
+{
+  "source": "codeforces",
+  "fetched_at": "2026-12-16T08:31:37+00:00",
+  "stale": false,
+  "error": null,
+  "data": {
+    "rating": 937,
+    "max_rating": 937,
+    "rank": "newbie",
+    "max_rank": "newbie",
+    "contest_count": 4,
+    "history": [
+      {
+        "timestamp": 1778950200,
+        "rating": 459
+      },
+      {
+        "timestamp": 1779381300,
+        "rating": 702
+      },
+      {
+        "timestamp": 1779557700,
+        "rating": 905
+      },
+      {
+        "timestamp": 1797352500,
+        "rating": 937
+      }
+    ]
+  }
+}

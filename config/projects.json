@@ -1,0 +1,150 @@
+[
+  {
+    "id": "dock",
+    "repo": "mac-dock",
+    "name": "COSMIC Glass Dock",
+    "category": "Linux desktop",
+    "sections": [
+      "featured",
+      "open-source"
+    ],
+    "summary": "A translucent, macOS-inspired dock for Pop!_OS and COSMIC Wayland.",
+    "points": [
+      "Hover magnification, pinned apps and idle hiding.",
+      "Per-user installation with a published checksum and stock dock recovery."
+    ],
+    "stack": [
+      "Python",
+      "GTK",
+      "Cairo",
+      "Wayland"
+    ]
+  },
+  {
+    "id": "aether",
+    "repo": "AETHER",
+    "name": "AETHER",
+    "category": "Network programming",
+    "sections": [
+      "featured",
+      "systems"
+    ],
+    "summary": "A multithreaded HTTP/1.1 server for chat and media on a local network.",
+    "points": [
+      "Server-Sent Events stream updates to clients."
+    ],
+    "stack": [
+      "Python",
+      "Sockets",
+      "Server-Sent Events"
+    ]
+  },
+  {
+    "id": "taskboard",
+    "repo": "devops-final",
+    "name": "TaskBoard",
+    "category": "Application delivery",
+    "sections": [
+      "featured"
+    ],
+    "summary": "A task manager with a tested API and a container-to-Kubernetes delivery pipeline.",
+    "points": [
+      "The delivery path includes CI, image scanning, Helm and observability."
+    ],
+    "stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "signal",
+    "repo": "Signal",
+    "name": "Signal Intelligence",
+    "category": "AI applications",
+    "sections": [
+      "featured"
+    ],
+    "summary": "A document analysis workflow for SEC filings and earnings-call transcripts.",
+    "points": [
+      "Sections, metrics and comparisons are surfaced in the analysis interface."
+    ],
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Supabase"
+    ]
+  },
+  {
+    "id": "cache",
+    "repo": "distributed_cache",
+    "name": "Distributed Cache",
+    "category": "Cache design",
+    "sections": [
+      "systems"
+    ],
+    "summary": "A Java cache design with pluggable routing and LRU eviction.",
+    "points": [
+      "Modulo routing is implemented. Consistent hashing and alternate eviction policies are design extensions."
+    ],
+    "stack": [
+      "Java",
+      "Cache routing",
+      "LRU"
+    ]
+  },
+  {
+    "id": "typeahead",
+    "repo": "search-typeahead-system",
+    "name": "Search Typeahead",
+    "category": "Search infrastructure",
+    "sections": [
+      "systems"
+    ],
+    "summary": "An autocomplete service with a containerized multi-node cache.",
+    "points": [
+      "An Express gateway routes cache requests and falls back to indexed SQLite."
+    ],
+    "stack": [
+      "Node.js",
+      "SQLite",
+      "Docker"
+    ]
+  },
+  {
+    "id": "limiter",
+    "repo": "rateLimiter",
+    "name": "Rate Limiting",
+    "category": "Backend architecture",
+    "sections": [
+      "systems"
+    ],
+    "summary": "Fixed- and sliding-window policies for metering calls to external APIs.",
+    "points": [
+      "A registry selects the policy at the outbound gateway."
+    ],
+    "stack": [
+      "Java",
+      "Rate limiting"
+    ]
+  },
+  {
+    "id": "rides",
+    "repo": "RideShare",
+    "name": "RideShare",
+    "category": "API design",
+    "sections": [
+      "systems"
+    ],
+    "summary": "Ride request and acceptance flows with passenger and driver roles.",
+    "points": [
+      "Spring Security handles JWT authentication."
+    ],
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "MongoDB"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "background": "#080808",
+  "surface": "#101011",
+  "raised": "#161617",
+  "border": "#323234",
+  "ink": "#f4f4f2",
+  "secondary": "#b8b8b8",
+  "muted": "#9a9a9f",
+  "width": 880
+}

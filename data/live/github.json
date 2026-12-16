@@ -1,0 +1,2185 @@
+{
+  "source": "github",
+  "fetched_at": "2026-12-16T08:32:03+00:00",
+  "stale": false,
+  "error": null,
+  "data": {
+    "public_repositories": 58,
+    "repositories": [
+      {
+        "nameWithOwner": "notharshagithub/notharshagithub",
+        "name": "notharshagithub",
+        "description": "Config files for my GitHub profile.",
+        "url": "https://github.com/notharshagithub/notharshagithub",
+        "pushedAt": "2026-12-16T08:30:12Z",
+        "updatedAt": "2026-11-03T13:30:53Z",
+        "homepageUrl": "https://github.com/notharshagithub",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "config"
+              }
+            },
+            {
+              "topic": {
+                "name": "github-config"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 6131,
+              "node": {
+                "name": "Python"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/mac-dock",
+        "name": "mac-dock",
+        "description": "A transparent, macOS-inspired dock for Pop!_OS 24.04 and COSMIC Wayland, with hover magnification and stock dock restoration.",
+        "url": "https://github.com/notharshagithub/mac-dock",
+        "pushedAt": "2026-12-16T06:39:24Z",
+        "updatedAt": "2026-12-16T06:51:07Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "GPL-3.0"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "cosmic-desktop"
+              }
+            },
+            {
+              "topic": {
+                "name": "dock"
+              }
+            },
+            {
+              "topic": {
+                "name": "gtk"
+              }
+            },
+            {
+              "topic": {
+                "name": "linux"
+              }
+            },
+            {
+              "topic": {
+                "name": "pop-os"
+              }
+            },
+            {
+              "topic": {
+                "name": "wayland"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/cvass2",
+        "name": "cvass2",
+        "description": null,
+        "url": "https://github.com/notharshagithub/cvass2",
+        "pushedAt": "2026-11-02T11:40:01Z",
+        "updatedAt": "2026-11-02T11:40:01Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/devops-final",
+        "name": "devops-final",
+        "description": null,
+        "url": "https://github.com/notharshagithub/devops-final",
+        "pushedAt": "2026-10-27T05:26:50Z",
+        "updatedAt": "2026-10-27T05:26:54Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 31881,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 30144,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 10740,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 5540,
+              "node": {
+                "name": "HCL"
+              }
+            },
+            {
+              "size": 2848,
+              "node": {
+                "name": "Dockerfile"
+              }
+            },
+            {
+              "size": 660,
+              "node": {
+                "name": "Mako"
+              }
+            },
+            {
+              "size": 636,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 472,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/scaler-HFT-C--2028",
+        "name": "scaler-HFT-C--2028",
+        "description": "C",
+        "url": "https://github.com/notharshagithub/scaler-HFT-C--2028",
+        "pushedAt": "2026-10-16T17:29:56Z",
+        "updatedAt": "2026-10-11T12:14:52Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 21950,
+              "node": {
+                "name": "C++"
+              }
+            },
+            {
+              "size": 5854,
+              "node": {
+                "name": "Assembly"
+              }
+            },
+            {
+              "size": 319,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/cpp-final",
+        "name": "cpp-final",
+        "description": null,
+        "url": "https://github.com/notharshagithub/cpp-final",
+        "pushedAt": "2026-10-16T17:22:22Z",
+        "updatedAt": "2026-10-16T17:22:22Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/devops_asgn",
+        "name": "devops_asgn",
+        "description": null,
+        "url": "https://github.com/notharshagithub/devops_asgn",
+        "pushedAt": "2026-10-13T17:14:17Z",
+        "updatedAt": "2026-10-13T17:14:22Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 28456,
+              "node": {
+                "name": "Shell"
+              }
+            },
+            {
+              "size": 2351,
+              "node": {
+                "name": "HCL"
+              }
+            },
+            {
+              "size": 1280,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 928,
+              "node": {
+                "name": "Go Template"
+              }
+            },
+            {
+              "size": 463,
+              "node": {
+                "name": "Dockerfile"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/ci-cd-pipeline",
+        "name": "ci-cd-pipeline",
+        "description": null,
+        "url": "https://github.com/notharshagithub/ci-cd-pipeline",
+        "pushedAt": "2026-09-25T08:39:39Z",
+        "updatedAt": "2026-09-25T08:39:42Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 15191954,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 46016,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 35823,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 21856,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 21440,
+              "node": {
+                "name": "SCSS"
+              }
+            },
+            {
+              "size": 9033,
+              "node": {
+                "name": "PowerShell"
+              }
+            },
+            {
+              "size": 4327,
+              "node": {
+                "name": "C"
+              }
+            },
+            {
+              "size": 3145,
+              "node": {
+                "name": "Shell"
+              }
+            },
+            {
+              "size": 156,
+              "node": {
+                "name": "Dockerfile"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/h-cicd",
+        "name": "h-cicd",
+        "description": null,
+        "url": "https://github.com/notharshagithub/h-cicd",
+        "pushedAt": "2026-09-24T10:54:31Z",
+        "updatedAt": "2026-09-24T10:54:35Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 324,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/devops_materials",
+        "name": "devops_materials",
+        "description": null,
+        "url": "https://github.com/notharshagithub/devops_materials",
+        "pushedAt": "2026-08-20T16:07:16Z",
+        "updatedAt": "2026-08-20T16:12:14Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/harsha-git",
+        "name": "harsha-git",
+        "description": null,
+        "url": "https://github.com/notharshagithub/harsha-git",
+        "pushedAt": "2026-08-20T10:31:48Z",
+        "updatedAt": "2026-08-20T10:32:28Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/devops-heros",
+        "name": "devops-heros",
+        "description": "devops-heros",
+        "url": "https://github.com/notharshagithub/devops-heros",
+        "pushedAt": "2026-08-19T12:14:51Z",
+        "updatedAt": "2026-08-18T06:00:52Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/devops",
+        "name": "devops",
+        "description": null,
+        "url": "https://github.com/notharshagithub/devops",
+        "pushedAt": "2026-08-18T05:58:38Z",
+        "updatedAt": "2026-08-18T05:58:59Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 335,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/cloudgram",
+        "name": "cloudgram",
+        "description": null,
+        "url": "https://github.com/notharshagithub/cloudgram",
+        "pushedAt": "2026-07-09T17:28:28Z",
+        "updatedAt": "2026-07-09T17:28:52Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "NOASSERTION"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 89615,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 8937,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 5970,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 5255,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 612,
+              "node": {
+                "name": "Dockerfile"
+              }
+            },
+            {
+              "size": 42,
+              "node": {
+                "name": "Makefile"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/scaler-Adv-DBMS",
+        "name": "scaler-Adv-DBMS",
+        "description": null,
+        "url": "https://github.com/notharshagithub/scaler-Adv-DBMS",
+        "pushedAt": "2026-06-23T17:42:33Z",
+        "updatedAt": "2026-05-24T17:19:34Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 4419,
+              "node": {
+                "name": "C++"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/ai-doc-analyzer-v2",
+        "name": "ai-doc-analyzer-v2",
+        "description": null,
+        "url": "https://github.com/notharshagithub/ai-doc-analyzer-v2",
+        "pushedAt": "2026-06-23T10:06:15Z",
+        "updatedAt": "2026-06-23T10:12:17Z",
+        "homepageUrl": "https://doc-tau-eight.vercel.app/",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 1,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 22878,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 20042,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 15740,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 15658,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/AI-Doc-Analyzer",
+        "name": "AI-Doc-Analyzer",
+        "description": null,
+        "url": "https://github.com/notharshagithub/AI-Doc-Analyzer",
+        "pushedAt": "2026-06-23T07:46:00Z",
+        "updatedAt": "2026-05-14T08:31:23Z",
+        "homepageUrl": "https://ai-doc-analyzer-mu.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 40668,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 22878,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 20042,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 15655,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 7755,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/proj-brow",
+        "name": "proj-brow",
+        "description": null,
+        "url": "https://github.com/notharshagithub/proj-brow",
+        "pushedAt": "2026-06-23T05:23:28Z",
+        "updatedAt": "2026-06-23T05:23:32Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 76455,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 314,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/search-typeahead-system",
+        "name": "search-typeahead-system",
+        "description": null,
+        "url": "https://github.com/notharshagithub/search-typeahead-system",
+        "pushedAt": "2026-06-22T05:44:51Z",
+        "updatedAt": "2026-06-22T05:44:55Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 76875,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 50205,
+              "node": {
+                "name": "Jupyter Notebook"
+              }
+            },
+            {
+              "size": 6739,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 484,
+              "node": {
+                "name": "Dockerfile"
+              }
+            },
+            {
+              "size": 430,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/BrowseIQ",
+        "name": "BrowseIQ",
+        "description": null,
+        "url": "https://github.com/notharshagithub/BrowseIQ",
+        "pushedAt": "2026-06-21T12:46:42Z",
+        "updatedAt": "2026-06-21T12:46:45Z",
+        "homepageUrl": "https://browse-iq-woad.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 84874,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 25941,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 19086,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 389,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 350,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Browser-AI-Agent",
+        "name": "Browser-AI-Agent",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Browser-AI-Agent",
+        "pushedAt": "2026-06-19T20:47:43Z",
+        "updatedAt": "2026-06-23T09:22:21Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 1,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 76455,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 314,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Signal",
+        "name": "Signal",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Signal",
+        "pushedAt": "2026-06-18T18:09:57Z",
+        "updatedAt": "2026-06-18T17:47:15Z",
+        "homepageUrl": "https://signal-rosy-xi.vercel.app",
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 259932,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 30393,
+              "node": {
+                "name": "PLpgSQL"
+              }
+            },
+            {
+              "size": 9889,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 5016,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 2001,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/AETHER",
+        "name": "AETHER",
+        "description": null,
+        "url": "https://github.com/notharshagithub/AETHER",
+        "pushedAt": "2026-05-26T10:30:45Z",
+        "updatedAt": "2026-05-26T10:30:51Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 35445,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 22238,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 18155,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 5514,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Portfolio-new",
+        "name": "Portfolio-new",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Portfolio-new",
+        "pushedAt": "2026-05-26T09:33:56Z",
+        "updatedAt": "2026-05-26T09:34:00Z",
+        "homepageUrl": "https://portfolio-new-psi-snowy-30.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 124790,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 1859,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 1641,
+              "node": {
+                "name": "CSS"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Google-NotebookLM-",
+        "name": "Google-NotebookLM-",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Google-NotebookLM-",
+        "pushedAt": "2026-05-10T11:27:55Z",
+        "updatedAt": "2026-05-10T11:29:20Z",
+        "homepageUrl": "https://google-notebook-lm-eight.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 7299,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 5611,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 2266,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/AI_Travel_Guide",
+        "name": "AI_Travel_Guide",
+        "description": null,
+        "url": "https://github.com/notharshagithub/AI_Travel_Guide",
+        "pushedAt": "2026-05-09T18:21:51Z",
+        "updatedAt": "2026-05-09T18:21:54Z",
+        "homepageUrl": "https://aitripplanner-ashy.vercel.app/",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 38684,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 2184,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 361,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/AI-Agent-CLI-Tool",
+        "name": "AI-Agent-CLI-Tool",
+        "description": null,
+        "url": "https://github.com/notharshagithub/AI-Agent-CLI-Tool",
+        "pushedAt": "2026-05-09T17:53:59Z",
+        "updatedAt": "2026-05-09T17:54:02Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 39351,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 1095,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/books-database-managment-system",
+        "name": "books-database-managment-system",
+        "description": null,
+        "url": "https://github.com/notharshagithub/books-database-managment-system",
+        "pushedAt": "2026-05-02T19:25:05Z",
+        "updatedAt": "2026-05-02T19:25:09Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 30009,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/genAiProj",
+        "name": "genAiProj",
+        "description": null,
+        "url": "https://github.com/notharshagithub/genAiProj",
+        "pushedAt": "2026-04-29T17:55:54Z",
+        "updatedAt": "2026-04-29T17:57:22Z",
+        "homepageUrl": "https://gen-ai-proj-eight.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 21312,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 11247,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 358,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/distributed_cache",
+        "name": "distributed_cache",
+        "description": null,
+        "url": "https://github.com/notharshagithub/distributed_cache",
+        "pushedAt": "2026-04-06T12:07:06Z",
+        "updatedAt": "2026-04-06T12:07:09Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 17691,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/rateLimiter",
+        "name": "rateLimiter",
+        "description": null,
+        "url": "https://github.com/notharshagithub/rateLimiter",
+        "pushedAt": "2026-04-06T11:51:35Z",
+        "updatedAt": "2026-04-06T11:51:38Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 29854,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/SamrtTripPlanner",
+        "name": "SamrtTripPlanner",
+        "description": null,
+        "url": "https://github.com/notharshagithub/SamrtTripPlanner",
+        "pushedAt": "2026-04-02T09:30:07Z",
+        "updatedAt": "2026-04-02T09:30:10Z",
+        "homepageUrl": "https://samrt-trip-planner.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 49743,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 2184,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 361,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/elevator-system",
+        "name": "elevator-system",
+        "description": null,
+        "url": "https://github.com/notharshagithub/elevator-system",
+        "pushedAt": "2026-03-30T06:45:00Z",
+        "updatedAt": "2026-03-30T06:45:03Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 3593,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Movie-ticket-booking-system",
+        "name": "Movie-ticket-booking-system",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Movie-ticket-booking-system",
+        "pushedAt": "2026-03-30T06:35:11Z",
+        "updatedAt": "2026-03-30T06:35:15Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 4444,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Design-a-Parking-Lot",
+        "name": "Design-a-Parking-Lot",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Design-a-Parking-Lot",
+        "pushedAt": "2026-03-30T06:21:42Z",
+        "updatedAt": "2026-03-30T06:21:45Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 4262,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Snakes-Ladders",
+        "name": "Snakes-Ladders",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Snakes-Ladders",
+        "pushedAt": "2026-03-23T14:44:56Z",
+        "updatedAt": "2026-03-23T14:45:00Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 17146,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/pen",
+        "name": "pen",
+        "description": null,
+        "url": "https://github.com/notharshagithub/pen",
+        "pushedAt": "2026-03-23T14:09:14Z",
+        "updatedAt": "2026-03-23T14:09:18Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 4477,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Ass3",
+        "name": "Ass3",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Ass3",
+        "pushedAt": "2026-03-02T14:28:18Z",
+        "updatedAt": "2026-03-02T14:28:18Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Ass2",
+        "name": "Ass2",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Ass2",
+        "pushedAt": "2026-03-02T14:24:28Z",
+        "updatedAt": "2026-03-02T14:24:28Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": []
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/lldsolutions",
+        "name": "lldsolutions",
+        "description": null,
+        "url": "https://github.com/notharshagithub/lldsolutions",
+        "pushedAt": "2026-02-22T19:06:29Z",
+        "updatedAt": "2026-02-22T19:06:32Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 26025,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/SST28-LLD101",
+        "name": "SST28-LLD101",
+        "description": null,
+        "url": "https://github.com/notharshagithub/SST28-LLD101",
+        "pushedAt": "2026-02-19T05:48:49Z",
+        "updatedAt": "2026-02-22T17:18:12Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 34122,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/ecommerceproject",
+        "name": "ecommerceproject",
+        "description": null,
+        "url": "https://github.com/notharshagithub/ecommerceproject",
+        "pushedAt": "2026-01-20T16:58:52Z",
+        "updatedAt": "2026-01-20T16:58:56Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 44552,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/volto",
+        "name": "volto",
+        "description": "React-based frontend for the Plone Content Management System",
+        "url": "https://github.com/notharshagithub/volto",
+        "pushedAt": "2025-12-19T15:27:05Z",
+        "updatedAt": "2025-12-20T09:38:02Z",
+        "homepageUrl": "https://demo.plone.org/",
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 4252287,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 888216,
+              "node": {
+                "name": "TypeScript"
+              }
+            },
+            {
+              "size": 132656,
+              "node": {
+                "name": "Less"
+              }
+            },
+            {
+              "size": 119583,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 48135,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 44187,
+              "node": {
+                "name": "Makefile"
+              }
+            },
+            {
+              "size": 11901,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 11491,
+              "node": {
+                "name": "MDX"
+              }
+            },
+            {
+              "size": 271,
+              "node": {
+                "name": "Jinja"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/internship-assignment",
+        "name": "internship-assignment",
+        "description": null,
+        "url": "https://github.com/notharshagithub/internship-assignment",
+        "pushedAt": "2025-12-16T22:25:17Z",
+        "updatedAt": "2025-12-16T22:25:21Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 134961,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 51938,
+              "node": {
+                "name": "PLpgSQL"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/RideShare",
+        "name": "RideShare",
+        "description": null,
+        "url": "https://github.com/notharshagithub/RideShare",
+        "pushedAt": "2025-12-10T17:01:41Z",
+        "updatedAt": "2025-12-10T17:01:00Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 26398,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Social-Media-A",
+        "name": "Social-Media-A",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Social-Media-A",
+        "pushedAt": "2025-10-18T06:52:17Z",
+        "updatedAt": "2025-10-18T06:41:28Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 100828,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 361,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 22,
+              "node": {
+                "name": "CSS"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Cn_final_project",
+        "name": "Cn_final_project",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Cn_final_project",
+        "pushedAt": "2025-10-10T16:45:27Z",
+        "updatedAt": "2025-10-10T16:45:31Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 34311,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 18716,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/AI-resume-builder",
+        "name": "AI-resume-builder",
+        "description": null,
+        "url": "https://github.com/notharshagithub/AI-resume-builder",
+        "pushedAt": "2025-09-26T09:13:36Z",
+        "updatedAt": "2025-09-26T09:13:39Z",
+        "homepageUrl": "https://ai-resume-builder-seven-delta.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 81316,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 1775,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 779,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/gen",
+        "name": "gen",
+        "description": null,
+        "url": "https://github.com/notharshagithub/gen",
+        "pushedAt": "2025-05-25T05:32:58Z",
+        "updatedAt": "2025-05-25T05:33:02Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 86511,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 28333,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 361,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/forge",
+        "name": "forge",
+        "description": "AI enabled pair programmer for Claude, GPT, O Series, Grok, Deepseek, Gemini and 300+ models",
+        "url": "https://github.com/notharshagithub/forge",
+        "pushedAt": "2025-05-24T04:38:20Z",
+        "updatedAt": "2026-04-10T09:52:29Z",
+        "homepageUrl": "",
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 1,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "Apache-2.0"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 822306,
+              "node": {
+                "name": "Rust"
+              }
+            },
+            {
+              "size": 18463,
+              "node": {
+                "name": "Handlebars"
+              }
+            },
+            {
+              "size": 1689,
+              "node": {
+                "name": "Shell"
+              }
+            },
+            {
+              "size": 1261,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 972,
+              "node": {
+                "name": "Python"
+              }
+            },
+            {
+              "size": 823,
+              "node": {
+                "name": "JavaScript"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/hyperswitch",
+        "name": "hyperswitch",
+        "description": "An open source payments switch written in Rust to make payments fast, reliable and affordable",
+        "url": "https://github.com/notharshagithub/hyperswitch",
+        "pushedAt": "2025-05-23T19:27:10Z",
+        "updatedAt": "2025-05-24T06:49:48Z",
+        "homepageUrl": "https://hyperswitch.io/",
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "Apache-2.0"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 23685993,
+              "node": {
+                "name": "Rust"
+              }
+            },
+            {
+              "size": 5381114,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 100146,
+              "node": {
+                "name": "MDX"
+              }
+            },
+            {
+              "size": 67638,
+              "node": {
+                "name": "Shell"
+              }
+            },
+            {
+              "size": 63802,
+              "node": {
+                "name": "PLpgSQL"
+              }
+            },
+            {
+              "size": 51228,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 23869,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 8976,
+              "node": {
+                "name": "Just"
+              }
+            },
+            {
+              "size": 4130,
+              "node": {
+                "name": "Dockerfile"
+              }
+            },
+            {
+              "size": 2866,
+              "node": {
+                "name": "Nix"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Trimester-3-Web-dev-Group-B",
+        "name": "Trimester-3-Web-dev-Group-B",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Trimester-3-Web-dev-Group-B",
+        "pushedAt": "2025-03-17T05:15:24Z",
+        "updatedAt": "2025-03-17T05:15:26Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 15796,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 4764,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 3095,
+              "node": {
+                "name": "CSS"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/prescribeAI",
+        "name": "prescribeAI",
+        "description": null,
+        "url": "https://github.com/notharshagithub/prescribeAI",
+        "pushedAt": "2025-02-27T14:01:43Z",
+        "updatedAt": "2025-04-29T12:18:01Z",
+        "homepageUrl": "https://prescribe-ai.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 61895,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 1298,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 407,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/crypto",
+        "name": "crypto",
+        "description": null,
+        "url": "https://github.com/notharshagithub/crypto",
+        "pushedAt": "2025-02-09T15:31:13Z",
+        "updatedAt": "2025-02-09T15:31:16Z",
+        "homepageUrl": "https://crypto-seven-sigma.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 10891,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 4493,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 360,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Excel_Clone_SST_OS",
+        "name": "Excel_Clone_SST_OS",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Excel_Clone_SST_OS",
+        "pushedAt": "2025-01-10T11:44:52Z",
+        "updatedAt": "2025-01-10T11:44:55Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 9183,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 1721,
+              "node": {
+                "name": "HTML"
+              }
+            },
+            {
+              "size": 1585,
+              "node": {
+                "name": "CSS"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Trip-Planner",
+        "name": "Trip-Planner",
+        "description": null,
+        "url": "https://github.com/notharshagithub/Trip-Planner",
+        "pushedAt": "2025-01-07T20:11:49Z",
+        "updatedAt": "2025-09-26T08:49:25Z",
+        "homepageUrl": "https://aitripplanner-ashy.vercel.app",
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 44175,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 2990,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 366,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/Smart-Home-Hub",
+        "name": "Smart-Home-Hub",
+        "description": "This is a Basic Website using Tailwind",
+        "url": "https://github.com/notharshagithub/Smart-Home-Hub",
+        "pushedAt": "2024-10-10T15:47:25Z",
+        "updatedAt": "2024-10-10T15:47:29Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 4567,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/forage-midas",
+        "name": "forage-midas",
+        "description": "Project repo for the JPMC Advanced Software Engineering Forage program",
+        "url": "https://github.com/notharshagithub/forage-midas",
+        "pushedAt": "2024-08-15T03:23:58Z",
+        "updatedAt": "2025-11-25T14:55:00Z",
+        "homepageUrl": null,
+        "isFork": true,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": null,
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 14329,
+              "node": {
+                "name": "Java"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

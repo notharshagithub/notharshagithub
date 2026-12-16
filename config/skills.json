@@ -1,0 +1,10 @@
+{
+  "Languages": ["C++","Java","Python","Go","TypeScript","JavaScript"],
+  "Backend & APIs": ["Spring","Spring Boot","Node.js","Express.js","FastAPI","REST APIs","GraphQL"],
+  "Frontend": ["HTML5","CSS3","React","Bootstrap","Tailwind CSS","Vite"],
+  "Data & databases": ["MongoDB","MySQL","PostgreSQL","SQLite","Firebase","Supabase","Redis"],
+  "Systems & infrastructure": ["Linux","Docker","Kubernetes","Kafka","Google Cloud"],
+  "AI & data": ["NumPy","Pandas","SciPy","Matplotlib","Scikit-learn","PyTorch","TensorFlow","MLflow"],
+  "Developer tooling": ["Git","GitHub","GitLab CI","Postman","Nodemon","Vercel","Netlify","Render"],
+  "Design & productivity": ["Notion","Canva","Adobe","Framer"]
+}
