@@ -254,6 +254,8 @@
 
 #### 📁 Recently Updated Repositories
 
+- 🔗 **[mac-dock](https://github.com/notharshagithub/mac-dock)** — *Misc* • Updated Dec 16, 2026<br/>
+  _A transparent, macOS-inspired dock for Pop!_OS 24.04 and COSMIC Wayland, with hover magnification and stock dock restoration._
 - 🔗 **[notharshagithub](https://github.com/notharshagithub/notharshagithub)** — *Python* • Updated Nov 03, 2026<br/>
   _Config files for my GitHub profile._
 - 🔗 **[cvass2](https://github.com/notharshagithub/cvass2)** — *Misc* • Updated Nov 02, 2026<br/>
@@ -262,10 +264,11 @@
   _A software development repository for devops final._
 - 🔗 **[cpp-final](https://github.com/notharshagithub/cpp-final)** — *Misc* • Updated Oct 16, 2026<br/>
   _A software development repository for cpp final._
-- 🔗 **[devops_asgn](https://github.com/notharshagithub/devops_asgn)** — *Shell* • Updated Oct 13, 2026<br/>
-  _A software development repository for devops asgn._
 
+#### ⚡ Recent Activity
 
+- 🔀 Pull Request merged in **[notharshagithub/mac-dock](https://github.com/notharshagithub/mac-dock)**: [Untitled pull request](https://github.com/notharshagithub/mac-dock) (Dec 16, 2026)
+- 🔀 Pull Request opened in **[notharshagithub/mac-dock](https://github.com/notharshagithub/mac-dock)**: [Untitled pull request](https://github.com/notharshagithub/mac-dock) (Dec 16, 2026)
 
 <!-- END_ACTIVITY -->
 
