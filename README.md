@@ -68,4 +68,4 @@ Updated 2026-12-16 UTC
 
 Build it, measure it, and make it easier to understand.
 
-**[Portfolio](https://portfolio-new-psi-snowy-30.vercel.app/)**　 ·　 [LinkedIn](https://www.linkedin.com/in/harsha-shetty-16b020314/)　 ·　 [Email](mailto:harshashetty256@gmail.com)
+<p align="center"><a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="generated/portfolio.svg"><img width="32%" src="generated/portfolio-motion.gif" alt="Portfolio"></picture></a> <a href="https://www.linkedin.com/in/harsha-shetty-16b020314/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="generated/linkedin.svg"><img width="32%" src="generated/linkedin-motion.gif" alt="LinkedIn"></picture></a> <a href="mailto:harshashetty256@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="generated/email.svg"><img width="32%" src="generated/email-motion.gif" alt="Email"></picture></a></p>

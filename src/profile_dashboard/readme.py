@@ -1,3 +1,4 @@
+from .art import CONTACTS
 from .activity import contribution_stats, language_breakdown, recent_repositories
 
 
@@ -57,5 +58,19 @@ def write(root, config, snapshots, has_animation):
             lines.extend(["Top languages · " + " ".join(f"`{name}`" for name, _ in languages.most_common(3)), ""])
         lines.extend([f"{source} {date} UTC", ""])
     lines.extend([f"[All repositories]({github}?tab=repositories) · [Static hero](generated/hero.svg)", "",
-                  "## Contact", "", "Build it, measure it, and make it easier to understand.", "", contacts, ""])
+                  "## Contact", "", "Build it, measure it, and make it easier to understand.", ""])
+    buttons = []
+    for key, (label, _) in CONTACTS.items():
+        target = ("mailto:" if key == "email" else "") + profile[key]
+        static = f"generated/{key}.svg"
+        gif = f"generated/{key}-motion.gif"
+        if (root / gif).is_file():
+            buttons.append(
+                f'<a href="{target}"><picture>'
+                f'<source media="(prefers-reduced-motion: reduce)" srcset="{static}">'
+                f'<img width="32%" src="{gif}" alt="{label}"></picture></a>'
+            )
+        else:
+            buttons.append(f"[{label}]({target})")
+    lines.extend(['<p align="center">' + " ".join(buttons) + "</p>", ""])
     (root / "README.md").write_text("\n".join(lines))

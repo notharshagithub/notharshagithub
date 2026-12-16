@@ -3,7 +3,7 @@ import math
 from .activity import recent_repositories
 from .design import FULL, TILE, Card, wrapped
 from .snake import animation
-from .art import section_art
+from .art import CONTACTS, contact, section_art
 from .visuals import deployment_path, dock, hero, lan_traffic, project_flow
 
 ANIMATED_PROJECTS = {"aether": lan_traffic, "taskboard": deployment_path}
@@ -232,6 +232,8 @@ def render(root, config, snapshots):
 
     for item in config["projects"]:
         cards["projects/" + item["id"]] = project(design, item)
+    for key in CONTACTS:
+        cards[key] = contact(design, key)
     for section in ("systems", "tools"):
         cards[section] = section_art(design, section)
     colors = ("mint", "blue", "rose", "gold", "violet")

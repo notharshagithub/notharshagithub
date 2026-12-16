@@ -97,3 +97,30 @@ def section_art(design, name, phase=0):
             card.rect(x-29, y-29, 58, 58, "raised", 16, color)
             card.text(("<>", "{}", "//", "#", ">_")[i], x, y+8, 24, color, 700, mono=True, anchor="middle")
     return card
+
+
+CONTACTS = {"portfolio": ("Portfolio", "mint"), "linkedin": ("LinkedIn", "blue"), "email": ("Email", "rose")}
+
+
+def contact(design, name, phase=0):
+    label, color = CONTACTS[name]
+    card = Card(design, label, 240, panel=False)
+    fill = card.gradient("button", [("0%", "#191939", 1), ("100%", "#0c142a", 1)])
+    card.rect(3, 3, 874, 234, fill, 48, color)
+    t = math.tau * phase
+    y = round(120 - 13 * math.sin(t))
+    card.shape("circle", cx=128, cy=y, r=80 + 9*math.cos(t), fill=color, opacity=.13)
+    if name == "portfolio":
+        card.shape("circle", cx=128, cy=y, r=48, fill="none", stroke=color, stroke_width=7)
+        card.shape("ellipse", cx=128, cy=y, rx=22+9*math.sin(t), ry=48, fill="none", stroke=color, stroke_width=6)
+        card.shape("line", x1=80, x2=176, y1=y, y2=y, stroke=color, stroke_width=6)
+    elif name == "linkedin":
+        card.text("in", 128, y+33, 102, color, 700, anchor="middle")
+    else:
+        card.shape("rect", x=76, y=y-36, width=104, height=72, rx=10, fill="none", stroke=color, stroke_width=7)
+        card.shape("path", d=f"M78 {y-31} L128 {y+6} L178 {y-31}", fill="none", stroke=color, stroke_width=7)
+    card.text(label, 254, 151, 88, "ink", 700)
+    shift = round(12 * math.sin(t))
+    card.shape("path", d="M750 147 l56 -56 m-51 0 h51 v51", stroke=color, fill="none",
+               transform=f"translate({shift} {-shift})", stroke_linecap="round", stroke_width=10)
+    return card
