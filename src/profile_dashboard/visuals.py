@@ -1,6 +1,6 @@
 import math
 
-from .design import Card
+from .design import FULL, TILE, Card
 
 
 def hero(design, profile, motion=0):
@@ -44,12 +44,12 @@ def hero(design, profile, motion=0):
     card.text("HS", 68.5, 75, 22, "ink", 700, mono=True, anchor="middle")
     card.tag("Software engineer", 109, 76, "mint")
     first, _, last = profile["name"].partition(" ")
-    card.text(first, 44, 203, 98, "ink", 700)
-    card.text(last, 44, 305, 98, signal, 700)
-    card.text("Builder · Problem solver", 48, 372, 33, "secondary", 600)
+    card.text(first, 44, 195, 74, "ink", 700)
+    card.text(last, 44, 275, 74, signal, 700)
+    card.text("Builder · Problem solver", 48, 342, 28, "secondary", 600)
     card.line(48, 411, 831, 411, "#3d4771")
-    card.text("Systems   /   Web   /   AI", 48, 457, 27, "secondary")
-    card.text("@" + profile["github"], 832, 457, 25, "muted", mono=True, anchor="end")
+    card.text("Systems   /   Web   /   AI", 48, 457, FULL["body"], "secondary")
+    card.text("@" + profile["github"], 832, 457, FULL["label"], "muted", mono=True, anchor="end")
     return card
 
 
@@ -90,7 +90,7 @@ def dock(design, item, motion=0):
 
 
 def project_flow(card, labels, y):
-    card.diagram(labels, y, size=25)
+    card.diagram(labels, y, size=TILE["label"])
     for index in range(len(labels) - 1):
         x = 44 + (index + 1) * (792 + 20) / len(labels) - 10
         card.shape("circle", cx=x, cy=y + 32, r=3.4, fill=card.accent)
@@ -102,10 +102,10 @@ def lan_traffic(card, y, phase):
     lanes = (("HTTP request", 30, "blue", 1), ("SSE events", 76, "mint", -1))
     for label, offset, color, direction in lanes:
         line_y = y + offset
-        card.text(label, 64, line_y + 8, 24, color, 600)
-        start, end = (270, 798) if direction == 1 else (798, 270)
-        card.line(266, line_y, 800, line_y, "border")
-        for tick in range(282, 800, 37):
+        card.text(label, 64, line_y + 9, TILE["label"], color, 600)
+        start, end = (309, 798) if direction == 1 else (798, 309)
+        card.line(305, line_y, 800, line_y, "border")
+        for tick in range(320, 800, 37):
             card.shape("circle", cx=tick, cy=line_y, r=2, fill="muted", opacity=.28)
         card.shape("path",
                    d=f"M{end - 6 * direction} {line_y - 6} L{end} {line_y} L{end - 6 * direction} {line_y + 6}",
@@ -129,7 +129,7 @@ def deployment_path(card, y, phase):
     for i, (label, color) in enumerate((("Build image", "blue"), ("Scan image", "gold"), ("Deploy", "mint"))):
         x = 62 + i * 257
         progress = max(0, min(1, phase * 3 - i))
-        card.text(label, x, y + 39, 25, color if progress else "secondary", 600)
+        card.text(label, x, y + 40, TILE["label"], color if progress else "secondary", 600)
         card.rect(x, y + 62, 226, 8, "raised", 4)
         if progress:
             card.rect(x, y + 62, round(226 * progress, 1), 8, color, 4)

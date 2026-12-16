@@ -1,11 +1,19 @@
 import textwrap
 from xml.etree.ElementTree import Element, SubElement, tostring
 
+FULL = {"title": 36, "body": 24, "label": 20}
+TILE = {"title": 52, "body": 34, "label": 29}
+
+
+def wrapped(value, width):
+    return textwrap.wrap(value, width=width, break_long_words=False, break_on_hyphens=False)
+
 
 class Card:
-    def __init__(self, design, title, height, accent="violet", panel=True):
+    def __init__(self, design, title, height, accent="violet", panel=True, compact=False):
         self.design = design
         self.accent = accent
+        self.type = TILE if compact else FULL
         self.width = design["width"]
         self.height = height
         self.svg = Element("svg", {
@@ -50,17 +58,18 @@ class Card:
                    font_weight=weight, text_anchor=anchor).text = str(value)
 
     def tag(self, value, x=44, y=63, tone=None):
-        self.text(value.upper(), x, y, 26, tone or self.accent, 400, mono=True)
+        self.text(value.upper(), x, y, self.type["label"], tone or self.accent, 400, mono=True)
 
-    def paragraph(self, value, x, y, width=48, size=30, tone="secondary"):
-        for line in textwrap.wrap(value, width=width, break_long_words=False, break_on_hyphens=False):
+    def paragraph(self, value, x, y, width=None, size=None, tone="secondary"):
+        size = size or self.type["body"]
+        for line in wrapped(value, width or 1430 // size):
             self.text(line, x, y, size, tone)
             y += size + 10
         return y
 
     def heading(self, tag, title):
         self.tag(tag)
-        self.text(title, 44, 127, 49, weight=700)
+        self.text(title, 44, 127, self.type["title"], weight=700)
         self.line(44, 155, 836, 155)
 
     def diagram(self, nodes, y, size=24):
@@ -70,7 +79,7 @@ class Card:
         for index, node in enumerate(nodes):
             x = start + index * (width + gap)
             self.rect(x, y, width, 64, "raised", 12, "border")
-            self.text(node, x + width / 2, y + 41, size, "ink", 400, anchor="middle")
+            self.text(node, x + width / 2, y + 32 + round(size * .32), size, "ink", 400, anchor="middle")
             if index:
                 self.line(x - gap, y + 32, x, y + 32, "muted")
 

@@ -1,7 +1,5 @@
-import textwrap
-
 from .activity import contribution_stats, language_breakdown, recent_repositories
-from .design import Card
+from .design import FULL, TILE, Card, wrapped
 from .snake import animation
 from .visuals import deployment_path, dock, hero, lan_traffic, project_flow
 
@@ -38,7 +36,7 @@ def value(metric):
 
 def engineering(design):
     card = Card(design, "Engineering snapshot", 204, "violet")
-    card.text("What I build", 44, 70, 42, weight=700)
+    card.text("What I build", 44, 70, FULL["title"], weight=700)
     domains = (
         ("Systems", "violet"), ("Web", "blue"), ("AI", "rose"), ("Infrastructure", "mint"),
     )
@@ -46,7 +44,7 @@ def engineering(design):
         x = 44 + i * 201
         card.rect(x, 95, 188, 78, "raised", 16, "border")
         card.rect(x + 15, 110, 23, 4, color, 2)
-        card.text(name, x + 15, 149, 26, "ink", 700)
+        card.text(name, x + 12, 149, FULL["label"], "ink", 700)
     return card
 
 
@@ -55,50 +53,62 @@ def project(design, item, phase=1):
         return dock(design, item)
     accent, labels = PROJECT_STYLES.get(item["id"], ("violet", ()))
     animated_flow = ANIMATED_PROJECTS.get(item["id"])
-    summary_lines = textwrap.wrap(item["summary"], width=46, break_long_words=False, break_on_hyphens=False)
-    detail_lines = textwrap.wrap(item["points"][0], width=49, break_long_words=False, break_on_hyphens=False)
-    height = 280 + 39 * len(summary_lines) + 35 * len(detail_lines) + (73 if labels else 0)
-    if animated_flow:
-        height += 132
-    card = Card(design, item["name"], max(height, 635 if animated_flow else 510), accent)
+    body = TILE["body"]
+    summary_width = 40
+    detail_width = 45
+    summary = wrapped(item["summary"], summary_width)
+    detail = wrapped(item["points"][0], detail_width)
+    height = 279 + (body + 10) * len(summary) + (31 + 10) * len(detail)
+    height += 83 if labels else 0
+    height += 132 if animated_flow else 0
+    height = max(height, 665 if animated_flow else 535)
+    card = Card(design, item["name"], height, accent, compact=True)
     card.heading(item["category"], item["name"])
-    y = card.paragraph(item["summary"], 44, 207, width=46, size=29, tone="ink")
+    y = card.paragraph(item["summary"], 44, 207, width=summary_width, tone="ink")
     if labels:
         project_flow(card, labels, y + 4)
         y += 83
     if animated_flow:
         animated_flow(card, y + 4, phase)
         y += 132
-    card.paragraph(item["points"][0], 44, y + 11, width=49, size=25)
+    card.paragraph(item["points"][0], 44, y + 11, width=detail_width, size=31)
     card.tag(" / ".join(item["stack"]), 44, card.height - 29)
     return card
 
 
-def rows(design, tag, title, entries, accent="violet"):
-    card = Card(design, title, 185 + 145 * len(entries), accent)
+def rows(design, tag, title, entries, accent="violet", compact=True):
+    detail_size = 31 if compact else FULL["body"]
+    detail_width = 43 if compact else 55
+    heights = [91 + (detail_size + 10) * len(wrapped(detail, detail_width)) for _, detail in entries]
+    card = Card(design, title, 183 + sum(heights), accent, compact=compact)
+    y = 213
     card.heading(tag, title)
-    for index, (label, detail) in enumerate(entries):
-        y = 208 + 145 * index
+    for index, ((label, detail), height) in enumerate(zip(entries, heights)):
         card.rect(44, y - 24, 5, 35, accent, 2)
-        card.text(label, 65, y, 35, weight=700)
-        card.paragraph(detail, 65, y + 47, width=46, size=26)
+        card.text(label, 65, y, 40 if compact else 29, weight=700)
+        card.paragraph(detail, 65, y + 45, width=detail_width, size=detail_size)
         if index < len(entries) - 1:
-            card.line(44, y + 110, 836, y + 110)
+            card.line(44, y + height - 25, 836, y + height - 25)
+        y += height
     return card
 
 
 def skills(design, groups):
     entries = list(groups.items())
-    card = Card(design, "Tools and technologies", 172 + 142 * ((len(entries) + 1) // 2))
+    group_width = 28
+    values = [" · ".join(items) for _, items in entries]
+    row_height = 77 + max((len(wrapped(value, group_width)) for value in values), default=1) * 32
+    card = Card(design, "Tools and technologies", 172 + row_height * ((len(entries) + 1) // 2))
     card.heading("Technical capabilities", "Tools & technologies")
     accents = ("violet", "blue", "mint", "rose", "gold")
-    for i, (group, items) in enumerate(entries):
+    for i, ((group, _), value) in enumerate(zip(entries, values)):
         x = 44 + i % 2 * 402
-        y = 173 + i // 2 * 142
+        y = 173 + i // 2 * row_height
         color = accents[i % len(accents)]
-        card.rect(x, y, 388, 130, "raised", 15, "border")
-        card.text(group, x + 15, y + 32, 23, color, 700)
-        card.paragraph(" · ".join(items), x + 15, y + 61, width=34, size=20)
+        card.rect(x, y, 388, row_height - 12, "raised", 15, "border")
+        card.text(group, x + 15, y + 35, FULL["body"], color, 700)
+        for index, line in enumerate(wrapped(value, group_width)):
+            card.text(line.strip(" ·"), x + 15, y + 68 + index * 32, 22, "secondary")
     return card
 
 
@@ -111,7 +121,7 @@ def github_cards(design, snapshot, login):
                   feed or [("Repositories", "Recent push data is unavailable.")])
     if not current:
         empty = rows(design, freshness(snapshot), "GitHub activity",
-                     [("Contribution data", "Calendar and statistics are unavailable.")])
+                     [("Contribution data", "Calendar and statistics are unavailable.")], compact=False)
         snake = rows(design, "Contribution snake", "Contribution trail",
                      [("Calendar unavailable", "The trail appears when contribution data is available.")])
         return empty, recent, snake, []
@@ -131,12 +141,12 @@ def github_cards(design, snapshot, login):
         x = 44 + index * 200
         color = ("mint", "blue", "violet", "rose")[index]
         card.rect(x, 177, 193, 112, "raised", 14, "border")
-        card.text(value(metric), x + 12, 235, 49, color, 700)
-        card.text(label, x + 12, 269, 21, "secondary")
+        card.text(value(metric), x + 12, 235, 38, color, 700)
+        card.text(label, x + 12, 269, FULL["label"], "secondary")
     card.rect(34, 309, 812, 130, "background", 15, "border")
     heatmap(card, weeks, 325)
-    card.text("Fewer contributions", 44, 468, 25, "muted")
-    card.text("More contributions", 836, 468, 25, "muted", anchor="end")
+    card.text("Fewer contributions", 44, 468, FULL["label"], "muted")
+    card.text("More contributions", 836, 468, FULL["label"], "muted", anchor="end")
     card.line(44, 488, 836, 488)
     months = stats["months"]
     maximum = max((n for _, n in months), default=0)
@@ -146,14 +156,14 @@ def github_cards(design, snapshot, login):
         band = round(total / maximum * 59) if maximum else 0
         if band:
             card.rect(x, 584 - band, 40, band, bars, 4)
-        card.text(month[5:], x + 20, 610, 23, "muted", mono=True, anchor="middle")
+        card.text(month[5:], x + 20, 610, FULL["label"], "muted", mono=True, anchor="middle")
     busy = f"{day.isoformat()} · {count} contributions" if day and count else "—"
-    card.text("Busiest day  " + busy, 44, 663, 29)
-    card.text("Top languages  " + ", ".join(name for name, _ in totals.most_common(3)), 44, 708, 27)
-    snake = Card(design, "Static contribution trail", 336, "mint")
+    card.text("Busiest day  " + busy, 44, 663, FULL["body"])
+    card.text("Top languages  " + ", ".join(name for name, _ in totals.most_common(3)), 44, 708, FULL["body"])
+    snake = Card(design, "Static contribution trail", 357, "mint", compact=True)
     snake.heading(freshness(snapshot), "Contribution trail")
     heatmap(snake, weeks, 190)
-    snake.text("Past-year contribution calendar", 44, 317, 26, "secondary")
+    snake.text("Past-year contribution calendar", 44, 319, TILE["body"], "secondary")
     return card, recent, snake, weeks
 
 
@@ -171,14 +181,14 @@ def competitive(design, title, handle, snapshot, fields, history=False):
         return rows(design, freshness(snapshot), title, [(handle, "Stats unavailable")])
     score_history = [row["rating"] for row in data.get("history", [])]
     show_history = history and len(score_history) > 1
-    card = Card(design, title, 565 if show_history else 420, "gold" if history else "rose")
+    card = Card(design, title, 565 if show_history else 420, "gold" if history else "rose", compact=True)
     card.heading(freshness(snapshot), title)
     for i, (key, label) in enumerate(fields):
         x, y = 44 + i % 3 * 265, 233 + i // 3 * 105
         display = value(data.get(key))
-        metric_size = min(42, 390 // max(1, len(display)))
+        metric_size = min(50, 390 // max(1, len(display)))
         card.text(display, x, y, metric_size, card.accent, 700)
-        card.text(label, x, y + 37, 27, "muted")
+        card.text(label, x, y + 37, TILE["label"], "muted")
     if show_history:
         card.line(44, 430, 836, 430)
         card.tag("Contest rating history", 44, 475)
@@ -213,9 +223,9 @@ def render(root, config, snapshots):
     }
     closing = Card(design, "Contact Harsha Shetty", 277, "mint")
     closing.tag("Contact")
-    closing.text("Harsha Shetty", 44, 132, 53, weight=700)
+    closing.text("Harsha Shetty", 44, 132, TILE["title"], weight=700)
     closing.line(44, 160, 836, 160)
-    closing.paragraph("Build it, measure it, and make it easier to understand.", 44, 219, width=44, size=31)
+    closing.paragraph("Build it, measure it, and make it easier to understand.", 44, 219, width=45, size=TILE["body"])
     cards["closing"] = closing
 
     for item in config["projects"]:
