@@ -46,7 +46,7 @@ def main():
     projects = {item["id"]: item for item in settings["projects"]}
     generated = ROOT / "generated"
     phases = [i / 48 for i in range(48)]
-    animations = {"hero": (lambda phase: banner(design, profile, phase), phases)}
+    animations = {"git-workflow": (lambda phase: banner(design, profile, phase), phases)}
     for key in CONTACTS:
         animations[key] = (lambda phase, key=key: contact(design, key, phase), phases)
     for section in ("systems", "tools"):
@@ -55,7 +55,8 @@ def main():
         if "featured" in item["sections"]:
             animations[name] = (lambda phase, item=item: showcase(design, item, phase), phases)
 
-    for name in requested or animations:
+    for card in requested or animations:
+        name = "git-workflow" if card == "hero" else card
         if name not in animations:
             parser.error(f"Unknown motion card: {name}")
         draw, positions = animations[name]

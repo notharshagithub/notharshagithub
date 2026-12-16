@@ -202,7 +202,7 @@ def render(root, config, snapshots):
     design, profile = config["design"], config["profile"]
     github, recent, snake, weeks = github_cards(design, snapshots["github"], profile["github"])
     cards = {
-        "hero": banner(design, profile), "engineering": engineering(design), "skills": skills(design, config["skills"]),
+        "git-workflow": banner(design, profile), "engineering": engineering(design), "skills": skills(design, config["skills"]),
         "activity-mix": github, "recent": recent, "snake": snake,
         "codeforces": competitive(design, "Codeforces", profile["codeforces"], snapshots["codeforces"], [
             ("rating", "Rating"), ("max_rating", "Peak rating"), ("contest_count", "Rated contests"),

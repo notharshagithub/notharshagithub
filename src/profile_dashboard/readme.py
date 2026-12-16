@@ -19,7 +19,7 @@ def write(root, config, snapshots, has_animation):
         else:
             lines.extend([f"[![{title}]({static})]({target})", ""])
 
-    motion("hero", profile["name"] + " · Software Engineer — Git workflow from feature branch to merge", "generated/hero.svg", profile["portfolio"])
+    motion("git-workflow", profile["name"] + " · Software Engineer — Git workflow from feature branch to merge", "generated/git-workflow.svg", profile["portfolio"])
     lines.extend([contacts, "", "> *“Good software makes the next step obvious.”*", "", "I build software for Linux desktops, local networks and the web. "
                   "My projects also explore AI tools, distributed systems and infrastructure.", "",
                   "## Featured projects", ""])
@@ -57,7 +57,7 @@ def write(root, config, snapshots, has_animation):
         if languages:
             lines.extend(["Top languages · " + " ".join(f"`{name}`" for name, _ in languages.most_common(3)), ""])
         lines.extend([f"{source} {date} UTC", ""])
-    lines.extend([f"[All repositories]({github}?tab=repositories) · [Static hero](generated/hero.svg)", "",
+    lines.extend([f"[All repositories]({github}?tab=repositories) · [Static hero](generated/git-workflow.svg)", "",
                   "## Contact", "", "Build it, measure it, and make it easier to understand.", ""])
     buttons = []
     for key, (label, _) in CONTACTS.items():

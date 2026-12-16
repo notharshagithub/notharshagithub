@@ -1,4 +1,4 @@
-<a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/hero.svg">  <img width="100%" src="generated/hero-motion.gif" alt="Harsha Shetty · Software Engineer — Git workflow from feature branch to merge"></picture></a>
+<a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/git-workflow.svg">  <img width="100%" src="generated/git-workflow-motion.gif" alt="Harsha Shetty · Software Engineer — Git workflow from feature branch to merge"></picture></a>
 
 **[Portfolio](https://portfolio-new-psi-snowy-30.vercel.app/)**　 ·　 [LinkedIn](https://www.linkedin.com/in/harsha-shetty-16b020314/)　 ·　 [Email](mailto:harshashetty256@gmail.com)
 
@@ -64,7 +64,7 @@ Top languages · `Python` `JavaScript` `TypeScript`
 
 Updated 2026-12-16 UTC
 
-[All repositories](https://github.com/notharshagithub?tab=repositories) · [Static hero](generated/hero.svg)
+[All repositories](https://github.com/notharshagithub?tab=repositories) · [Static hero](generated/git-workflow.svg)
 
 ## Contact
 
