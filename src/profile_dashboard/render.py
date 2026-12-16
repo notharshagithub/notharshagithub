@@ -1,22 +1,12 @@
 import math
 
-from .activity import recent_repositories
 from .design import FULL, TILE, Card, wrapped
-from .snake import animation
-from .art import CONTACTS, banner, contact, section_art
-from .visuals import deployment_path, dock, lan_traffic, project_flow
+from .art import CONTACTS, banner, contact, tools_banner
+from .visuals import dock, lan_traffic, project_flow
 
-ANIMATED_PROJECTS = {"aether": lan_traffic, "taskboard": deployment_path}
-
-SHADES = ("#1e2b4d", "#3d467f", "#625cd3", "#a69aff", "#5be8d0")
 PROJECT_STYLES = {
     "aether": ("blue", ("LAN client", "HTTP server", "SSE stream")),
-    "taskboard": ("gold", ("API + React", "Build & scan", "Kubernetes")),
     "signal": ("rose", ("SEC filing", "Parse & extract", "Analysis")),
-    "cache": ("violet", ("Cache request", "Modulo route", "LRU node")),
-    "typeahead": ("mint", ("Search input", "Cache nodes", "SQLite")),
-    "limiter": ("gold", ("API call", "Policy registry", "Rate window")),
-    "rides": ("blue", ("Ride request", "Spring Boot", "Driver")),
 }
 
 
@@ -37,25 +27,11 @@ def value(metric):
     return str(metric).title()
 
 
-def engineering(design):
-    card = Card(design, "Engineering snapshot", 204, "violet")
-    card.text("What I build", 44, 70, FULL["title"], weight=700)
-    domains = (
-        ("Systems", "violet"), ("Web", "blue"), ("AI", "rose"), ("Infrastructure", "mint"),
-    )
-    for i, (name, color) in enumerate(domains):
-        x = 44 + i * 201
-        card.rect(x, 95, 188, 78, "raised", 16, "border")
-        card.rect(x + 15, 110, 23, 4, color, 2)
-        card.text(name, x + 12, 149, FULL["label"], "ink", 700)
-    return card
-
-
-def project(design, item, phase=1):
+def project(design, item):
     if item["id"] == "dock":
         return dock(design, item)
     accent, labels = PROJECT_STYLES.get(item["id"], ("violet", ()))
-    animated_flow = ANIMATED_PROJECTS.get(item["id"])
+    has_traffic_diagram = item["id"] == "aether"
     body = TILE["body"]
     summary_width = 40
     detail_width = 45
@@ -63,16 +39,16 @@ def project(design, item, phase=1):
     detail = wrapped(item["points"][0], detail_width)
     height = 279 + (body + 10) * len(summary) + (31 + 10) * len(detail)
     height += 83 if labels else 0
-    height += 132 if animated_flow else 0
-    height = max(height, 665 if animated_flow else 535)
+    height += 132 if has_traffic_diagram else 0
+    height = max(height, 665 if has_traffic_diagram else 535)
     card = Card(design, item["name"], height, accent, compact=True)
     card.heading(item["category"], item["name"])
     y = card.paragraph(item["summary"], 44, 207, width=summary_width, tone="ink")
     if labels:
         project_flow(card, labels, y + 4)
         y += 83
-    if animated_flow:
-        animated_flow(card, y + 4, phase)
+    if has_traffic_diagram:
+        lan_traffic(card, y + 4, phase=1)
         y += 132
     card.paragraph(item["points"][0], 44, y + 11, width=detail_width, size=31)
     card.tag(" / ".join(item["stack"]), 44, card.height - 29)
@@ -115,22 +91,13 @@ def skills(design, groups):
     return card
 
 
-def github_cards(design, snapshot, login):
-    data = snapshot["data"]
-    current = data.get("activity")
-    repos = recent_repositories(data.get("repositories", []), login)
-    feed = [(repo["name"][:35], "Last push " + repo["pushedAt"][:10]) for repo in repos[:4]]
-    recent = rows(design, freshness(snapshot), "Recent engineering",
-                  feed or [("Repositories", "Recent push data is unavailable.")])
+def activity_card(design, snapshot):
+    current = snapshot["data"].get("activity")
     if not current:
-        empty = rows(design, freshness(snapshot), "GitHub activity",
-                     [("Contribution data", "Calendar and statistics are unavailable.")], compact=False)
-        snake = rows(design, "Contribution snake", "Contribution trail",
-                     [("Calendar unavailable", "The trail appears when contribution data is available.")])
-        return empty, recent, snake, []
+        return rows(design, freshness(snapshot), "GitHub activity",
+                    [("Contribution data", "Calendar and statistics are unavailable.")], compact=False)
 
     calendar = current["contributionCalendar"]
-    weeks = calendar["weeks"][-53:]
     total = calendar["totalContributions"]
     parts = [
         ("Commits", current["totalCommitContributions"], "violet"),
@@ -162,80 +129,22 @@ def github_cards(design, snapshot, login):
         card.text(value(number), 826, y, 27, color, 700, anchor="end")
     card.text(value(total), 189, 196, 54 if total < 10000 else 36, weight=700, anchor="middle")
     card.text("contributions", 189, 233, 21, "secondary", anchor="middle")
-    snake = Card(design, "Static contribution trail", 357, "mint", compact=True)
-    snake.heading(freshness(snapshot), "Contribution trail")
-    heatmap(snake, weeks, 190)
-    snake.text("Past-year contribution calendar", 44, 319, TILE["body"], "secondary")
-    return card, recent, snake, weeks
-
-
-def heatmap(card, weeks, y):
-    for col, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            count = day["contributionCount"]
-            shade = min(4, count.bit_length())
-            card.rect(44 + col * 15, y + day["weekday"] * 15, 12, 12, SHADES[shade], 2)
-
-
-def competitive(design, title, handle, snapshot, fields, history=False):
-    data = snapshot["data"]
-    if not data:
-        return rows(design, freshness(snapshot), title, [(handle, "Stats unavailable")])
-    score_history = [row["rating"] for row in data.get("history", [])]
-    show_history = history and len(score_history) > 1
-    card = Card(design, title, 565 if show_history else 420, "gold" if history else "rose", compact=True)
-    card.heading(freshness(snapshot), title)
-    for i, (key, label) in enumerate(fields):
-        x, y = 44 + i % 3 * 265, 233 + i // 3 * 105
-        display = value(data.get(key))
-        metric_size = min(50, 390 // max(1, len(display)))
-        card.text(display, x, y, metric_size, card.accent, 700)
-        card.text(label, x, y + 37, TILE["label"], "muted")
-    if show_history:
-        card.line(44, 430, 836, 430)
-        card.tag("Contest rating history", 44, 475)
-        card.sparkline(score_history, 45, 493, 785, 39)
     return card
 
 
 def render(root, config, snapshots):
     design, profile = config["design"], config["profile"]
-    github, recent, snake, weeks = github_cards(design, snapshots["github"], profile["github"])
     cards = {
-        "git-workflow": banner(design, profile), "engineering": engineering(design), "skills": skills(design, config["skills"]),
-        "activity-mix": github, "recent": recent, "snake": snake,
-        "codeforces": competitive(design, "Codeforces", profile["codeforces"], snapshots["codeforces"], [
-            ("rating", "Rating"), ("max_rating", "Peak rating"), ("contest_count", "Rated contests"),
-            ("rank", "Rank"), ("max_rank", "Peak rank"),
-        ], history=True),
-        "leetcode": competitive(design, "LeetCode", profile["leetcode"], snapshots["leetcode"], [
-            ("solved_total", "Solved"), ("easy", "Easy"), ("medium", "Medium"),
-            ("hard", "Hard"), ("contest_rating", "Contest rating"), ("contest_count", "Contests"),
-        ]),
-        "open-source": rows(design, "Open-source engineering", "Desktop software", [
-            ("COSMIC Glass Dock", "Per-user installation, a published checksum and a recovery guide."),
-        ]),
-        "contributions": rows(design, "External contributions", "Pull requests",
-                              [(c["title"], c["status"] + " · " + c["summary"])
-                               for c in config["contributions"]]),
-        "roadmap": rows(design, "Current focus", "What I’m exploring", [
-            ("Systems & backend", " · ".join(profile["focus"][:2])),
-            ("Practice & collaboration", " · ".join(profile["focus"][2:])),
-        ]),
+        "git-workflow": banner(design, profile),
+        "skills": skills(design, config["skills"]),
+        "activity-mix": activity_card(design, snapshots["github"]),
+        "tools": tools_banner(design),
     }
-    closing = Card(design, "Contact Harsha Shetty", 277, "mint")
-    closing.tag("Contact")
-    closing.text("Harsha Shetty", 44, 132, TILE["title"], weight=700)
-    closing.line(44, 160, 836, 160)
-    closing.paragraph("Build it, measure it, and make it easier to understand.", 44, 219, width=45, size=TILE["body"])
-    cards["closing"] = closing
 
     for item in config["projects"]:
         cards["projects/" + item["id"]] = project(design, item)
     for key in CONTACTS:
         cards[key] = contact(design, key)
-    for section in ("systems", "tools"):
-        cards[section] = section_art(design, section)
     colors = ("mint", "blue", "rose", "gold", "violet")
     symbols = ("<>", "{}", "//", "DB", ">_", "AI", "#", "+")
     for index, group in enumerate(config["skills"]):
@@ -246,5 +155,3 @@ def render(root, config, snapshots):
     generated = root / "generated"
     for name, card in cards.items():
         card.write(generated / (name + ".svg"))
-    animation(generated / "snake.gif", weeks)
-    return weeks

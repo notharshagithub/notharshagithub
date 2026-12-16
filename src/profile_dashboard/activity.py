@@ -1,4 +1,4 @@
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date, timedelta
 
 
@@ -8,11 +8,9 @@ def contribution_stats(calendar):
          for week in calendar["weeks"] for day in week["contributionDays"]),
         key=lambda entry: entry[0],
     )
-    months = defaultdict(int)
     streak = longest = 0
     previous = None
     for day, count in days:
-        months[day.strftime("%Y-%m")] += count
         if count:
             streak = streak + 1 if previous and day - previous == timedelta(days=1) else 1
             longest = max(longest, streak)
@@ -21,7 +19,7 @@ def contribution_stats(calendar):
         previous = day
     busiest = max(days, key=lambda pair: pair[1], default=(None, 0))
     return {
-        "days": days, "months": list(months.items()), "current": streak,
+        "current": streak,
         "longest": longest, "busiest": busiest,
     }
 

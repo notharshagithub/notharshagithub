@@ -83,17 +83,6 @@ class Card:
             if index:
                 self.line(x - gap, y + 32, x, y + 32, "muted")
 
-    def sparkline(self, values, x, y, width, height):
-        if len(values) < 2:
-            return
-        low, high = min(values), max(values)
-        points = [(round(x + i * width / (len(values) - 1), 2),
-                   round(y + height - ((value - low) / (high - low) if high != low else .5) * height, 2))
-                  for i, value in enumerate(values)]
-        self.shape("polyline", points=" ".join(f"{px},{py}" for px, py in points),
-                   fill="none", stroke=self.accent, stroke_width=4, stroke_linejoin="round")
-        self.shape("circle", cx=points[-1][0], cy=points[-1][1], r=5, fill="ink")
-
     def write(self, path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(tostring(self.svg, encoding="unicode") + "\n")

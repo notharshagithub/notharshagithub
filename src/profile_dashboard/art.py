@@ -65,7 +65,7 @@ def banner(design, profile, phase=None):
 
 def showcase(design, item, phase=0):
     slug = item["id"]
-    accent = {"dock":"mint", "aether":"blue", "taskboard":"gold", "signal":"rose"}[slug]
+    accent = {"dock":"mint", "aether":"blue", "signal":"rose"}[slug]
     card = panel(design, item["name"], accent, 206)
     card.tag(item["category"], 38, 74)
     card.text(item["name"], 36, 137, 36, weight=700)
@@ -92,15 +92,6 @@ def showcase(design, item, phase=0):
         card.rect(616, 69, 68, 68, "raised", 17, "blue")
         for y in (88, 101, 114):
             card.rect(631, y, 38, 5, "mint", 2)
-    elif slug == "taskboard":
-        for i, label in enumerate(("Build", "Scan", "Deploy")):
-            x = 512 + 138*i
-            if i < 2:
-                card.line(x, 87, x+138, 87, "muted")
-            color = ("blue", "gold", "mint")[i]
-            card.shape("circle", cx=x, cy=87, r=29, fill="background", stroke=color, stroke_width=2)
-            card.shape("circle", cx=x, cy=87, r=9+11*max(0,math.cos(t-i*math.tau/3)), fill=color)
-            card.text(label, x, 158, 20, "secondary", anchor="middle")
     else:
         for i in range(20):
             height = 25 + 93 * (.5 + .5*math.sin(i*.49-t)) * (.7+.3*math.sin(i*4))
@@ -108,24 +99,15 @@ def showcase(design, item, phase=0):
     return card
 
 
-def section_art(design, name, phase=0):
-    systems = name == "systems"
-    title = "Systems & backend" if systems else "Skills & tools"
-    card = panel(design, title, "blue" if systems else "rose", 134)
-    card.text(title, 36, 80, 36, weight=700)
+def tools_banner(design, phase=0):
+    card = panel(design, "Skills & tools", "rose", 134)
+    card.text("Skills & tools", 36, 80, 36, weight=700)
     colors = ("mint", "blue", "violet", "rose", "gold")
     for i, color in enumerate(colors):
         x = 510 + 73 * i
-        if systems:
-            if i < 4:
-                card.line(x, 67, x+73, 67, "muted")
-                card.shape("circle", cx=x+73*phase, cy=67, r=4, fill=color)
-            card.rect(x-18, 49, 36, 36, "raised", 10, color)
-            card.shape("circle", cx=x, cy=67, r=6, fill=color)
-        else:
-            y = 67 + 13 * math.sin(math.tau * phase + i)
-            card.rect(x-29, y-29, 58, 58, "raised", 16, color)
-            card.text(("<>", "{}", "//", "#", ">_")[i], x, y+8, 24, color, 700, mono=True, anchor="middle")
+        y = 67 + 13 * math.sin(math.tau * phase + i)
+        card.rect(x-29, y-29, 58, 58, "raised", 16, color)
+        card.text(("<>", "{}", "//", "#", ">_")[i], x, y+8, 24, color, 700, mono=True, anchor="middle")
     return card
 
 

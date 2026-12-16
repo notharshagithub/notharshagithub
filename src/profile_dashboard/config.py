@@ -10,10 +10,10 @@ REPO = re.compile(r"[\w.-]+(?:/[\w.-]+)?", re.ASCII)
 def load(root=ROOT):
     config = {
         name: json.loads((root / "config" / f"{name}.json").read_text())
-        for name in ("profile", "design", "projects", "skills", "contributions")
+        for name in ("profile", "design", "projects", "skills")
     }
     profile = config["profile"]
-    for field in ("name", "role", "github", "email", "codeforces", "leetcode"):
+    for field in ("name", "role", "github", "email"):
         if not isinstance(profile[field], str) or not profile[field].strip():
             raise ValueError(f"Invalid profile field {field}")
     for field in ("portfolio", "linkedin"):
@@ -41,17 +41,10 @@ def load(root=ROOT):
         for field in ("name", "category", "summary"):
             if not isinstance(project[field], str) or not project[field].strip():
                 raise ValueError(f"Invalid project {field}")
-        if not set(project["sections"]) <= {"featured", "open-source", "systems"}:
-            raise ValueError("Invalid project section")
         if not project["stack"] or not project["points"]:
             raise ValueError("Project requires a stack and evidence")
 
     skills = [skill.casefold() for group in config["skills"].values() for skill in group]
     if len(set(skills)) != len(skills) or any(re.search(r"\baws\b", skill) for skill in skills):
         raise ValueError("Duplicate or excluded skill")
-    for contribution in config["contributions"]:
-        if (not REPO.fullmatch(contribution["repo"]) or "/" not in contribution["repo"]
-                or not isinstance(contribution["number"], int) or contribution["number"] < 1
-                or contribution["status"] not in {"Merged", "Open", "Closed without merge"}):
-            raise ValueError("Invalid external contribution")
     return config

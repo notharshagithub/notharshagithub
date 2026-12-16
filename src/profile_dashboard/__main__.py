@@ -12,17 +12,11 @@ def main():
     settings = config.load(args.root)
     profile = settings["profile"]
     if not args.validate_only:
-        sources = (
-            ("github", collect.github, profile["github"]),
-            ("codeforces", collect.codeforces, profile["codeforces"]),
-            ("leetcode", collect.leetcode, profile["leetcode"]),
-        )
-        snapshots = {
-            name: collect.snapshot(args.root / "data", name, lambda: collector(handle), args.refresh and name == "github")
-            for name, collector, handle in sources
-        }
-        weeks = render.render(args.root, settings, snapshots)
-        readme.write(args.root, settings, snapshots, bool(weeks))
+        snapshot = collect.snapshot(args.root / "data", "github",
+                                    lambda: collect.github(profile["github"]), args.refresh)
+        snapshots = {"github": snapshot}
+        render.render(args.root, settings, snapshots)
+        readme.write(args.root, settings, snapshots)
     validate.check(args.root, profile["portfolio"])
 
 

@@ -4,12 +4,9 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 GITHUB = "https://api.github.com/graphql"
-LEETCODE = "https://leetcode.com/graphql/"
-CODEFORCES = "https://codeforces.com/api/"
 GITHUB_QUERY = """
 query($login: String!, $cursor: String) {
   user(login: $login) {
@@ -35,15 +32,7 @@ query($login: String!, $cursor: String) {
   }
 }
 """
-LEETCODE_QUERY = """
-query($username: String!) {
-  matchedUser(username: $username) { submitStatsGlobal { acSubmissionNum { difficulty count } } }
-  userContestRanking(username: $username) { rating attendedContestsCount }
-}
-"""
-
-
-def request(url, payload=None, headers=None, minimum_delay=0):
+def request(url, payload=None, headers=None):
     data = json.dumps(payload).encode() if payload else None
     req = Request(url, data=data, headers={
         "Accept": "application/json", "Content-Type": "application/json",
@@ -60,7 +49,7 @@ def request(url, payload=None, headers=None, minimum_delay=0):
                 error.code == 429 or retry_after or error.headers.get("X-RateLimit-Remaining") == "0")
             if attempt or not (rate_limited or error.code in {502, 503, 504}):
                 raise
-            delay = max(2, minimum_delay)
+            delay = 2
             if retry_after:
                 try:
                     delay = max(delay, int(retry_after))
@@ -76,7 +65,7 @@ def request(url, payload=None, headers=None, minimum_delay=0):
         except URLError:
             if attempt:
                 raise
-            time.sleep(max(2, minimum_delay))
+            time.sleep(2)
 
 
 def graph(url, query, variables, headers=None):
@@ -110,40 +99,6 @@ def github(login):
             raise ValueError("Invalid GitHub cursor")
         cursor = next_cursor
     return {"public_repositories": count, "repositories": repos, "activity": activity}
-
-
-def codeforces(handle):
-    def call(method, parameter):
-        result = request(CODEFORCES + method + "?" + urlencode({parameter: handle}), minimum_delay=2)
-        if result["status"] != "OK":
-            raise ValueError("Codeforces data unavailable")
-        return result["result"]
-
-    info = call("user.info", "handles")[0]
-    time.sleep(2)
-    ratings = sorted(call("user.rating", "handle"), key=lambda item: item["ratingUpdateTimeSeconds"])
-    return {
-        "rating": info.get("rating"), "max_rating": info.get("maxRating"),
-        "rank": info.get("rank"), "max_rank": info.get("maxRank"),
-        "contest_count": len(ratings),
-        "history": [{"timestamp": item["ratingUpdateTimeSeconds"], "rating": item["newRating"]}
-                    for item in ratings],
-    }
-
-
-def leetcode(username):
-    data = graph(LEETCODE, LEETCODE_QUERY, {"username": username},
-                 {"Referer": "https://leetcode.com/", "Origin": "https://leetcode.com"})
-    rows = data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
-    counts = {item["difficulty"]: item["count"] for item in rows}
-    if not isinstance(counts.get("All"), int):
-        raise ValueError("LeetCode solved total unavailable")
-    rank = data.get("userContestRanking") or {}
-    return {
-        "solved_total": counts["All"], "easy": counts.get("Easy"), "medium": counts.get("Medium"),
-        "hard": counts.get("Hard"), "contest_rating": rank.get("rating"),
-        "contest_count": rank.get("attendedContestsCount"),
-    }
 
 
 def write_json(path, value):

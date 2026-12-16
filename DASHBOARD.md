@@ -1,20 +1,14 @@
-# Profile dashboard maintenance
+# Profile maintenance
 
-The GitHub profile uses the README on the repository’s default branch. Review the new design on `feature/profile-dashboard-v2`. The original files are preserved on `backup/pre-dashboard-20261216`. The feature branch also includes an exact copy of the original README source in `legacy/README.md`.
+GitHub displays the README from the default branch. Build the README and its static artwork, then run the tests from the repository root.
 
-Run from the repository root with Python 3.11 or newer.
-
-```bash
+```sh
 PYTHONPATH=src python3 -m profile_dashboard
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m unittest discover -s tests
 ```
 
-The hero, dock, AETHER, Signal and section headers use pre-rendered, looping GIFs with static SVG links underneath. To rebuild motion artwork, install ImageMagick and the GDK Pixbuf SVG thumbnailer and run `python3 scripts/build_motion.py` before rebuilding the README. Pass card names to rebuild only those GIFs, for example `python3 scripts/build_motion.py aether taskboard`. The daily refresh reuses these committed GIFs.
+The JSON files in `config/` control the profile links, featured projects, skills and colors. GitHub Actions refreshes the activity snapshot daily using the repository's Actions token. The local build reads the stored snapshot.
 
-Edit the JSON files under `config/` to change profile copy, projects, capabilities, contribution links and design tokens. The generator writes the README and assets. It uses the standard library and has no third-party Python dependencies.
+To rebuild animated artwork, install ImageMagick and the GDK Pixbuf SVG thumbnailer and run `python3 scripts/build_motion.py`. List card names to rebuild specific animations, for example `python3 scripts/build_motion.py git-workflow dock`.
 
-The refresh workflow uses GitHub’s GraphQL API. The archived competitive programming adapters use cached snapshots only. Each snapshot records source, timestamp, stale status and a safe error category. Provider failures preserve the last verified values. Missing fields render as unavailable. Motion panels include reduced-motion alternatives.
-
-Validation runs on the feature branch and pull requests. A feature-branch push that changes the generator, its configuration or refresh workflow can refresh the feature preview. The daily schedule uses the default branch after authorized rollout. A profile repository’s own Actions token is sufficient for the intended public data collection. Use the same restricted scope for any manual `--refresh` whose results may be committed. Keep token values out of the repository and terminal output.
-
-The existing legacy updater only changes Markdown between its activity markers. The new README omits those markers. Both legacy workflows remain tracked. After an authorized merge, a revert of the merge or squash commit restores the prior default-branch tree while preserving subsequent history. The backup branch also retains the pre-dashboard tree and all legacy files.
+The original profile is available on the `backup/pre-dashboard-20261216` branch.

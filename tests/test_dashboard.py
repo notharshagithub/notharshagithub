@@ -47,15 +47,11 @@ class DashboardTests(unittest.TestCase):
         (self.root / "config" / f"{name}.json").write_text(json.dumps(value))
 
     def build(self, snapshots):
-        weeks = render.render(self.root, self.settings, snapshots)
-        readme.write(self.root, self.settings, snapshots, bool(weeks))
+        render.render(self.root, self.settings, snapshots)
+        readme.write(self.root, self.settings, snapshots)
         validate.check(self.root, self.settings["profile"]["portfolio"])
 
-    def test_config_and_verified_contribution_states(self):
-        self.assertEqual(
-            [c["status"] for c in self.settings["contributions"]],
-            ["Merged", "Merged", "Open", "Closed without merge"],
-        )
+    def test_profile_skills(self):
         self.assertIn("Spring Boot", self.settings["skills"]["Backend & APIs"])
         self.assertIn("C++", self.settings["skills"]["Languages"])
 
@@ -73,34 +69,26 @@ class DashboardTests(unittest.TestCase):
                 config.load(self.root)
 
     def test_no_snapshot_and_required_links(self):
-        self.build({name: collect.cached(self.root / "data", name)
-                    for name in ("github", "codeforces", "leetcode")})
+        self.build({"github": collect.cached(self.root / "data", "github")})
         document = (self.root / "README.md").read_text()
         for part in ("portfolio-new-psi-snowy-30", "linkedin.com", "AETHER", "Signal", "mac-dock"):
             self.assertIn(part, document)
         for removed in ("TaskBoard", "devops-final", "Recent pushes", "External contributions",
                         "Competitive programming", "LeetCode", "Codeforces"):
             self.assertNotIn(removed, document)
-        self.assertNotIn("snake.gif", document)
-        for name in ("leetcode", "codeforces"):
-            svg = (self.root / "generated" / f"{name}.svg").read_text()
-            self.assertIn("Stats unavailable", svg)
+        svg = (self.root / "generated/activity-mix.svg").read_text()
+        self.assertIn("Calendar and statistics are unavailable.", svg)
         self.assertFalse((self.root / "generated/snake.gif").exists())
 
-    def test_fixture_build_calendar_recency_and_missing_values(self):
-        leetcode = {"source": "leetcode", "fetched_at": "2026-12-16", "stale": True, "error": None,
-                    "data": {"solved_total": 42, "easy": None, "medium": 20, "hard": 0}}
-        cf = {"source": "codeforces", "fetched_at": "2026-12-16", "stale": False, "error": None,
-              "data": {"rating": 851, "history": [{"rating": 790}, {"rating": 851}]}}
-        self.build({"github": fixture(), "leetcode": leetcode, "codeforces": cf})
-        svg = (self.root / "generated/leetcode.svg").read_text()
-        self.assertIn("CACHED 2026-12-16 UTC", svg)
-        self.assertIn(">—</text>", svg)
-        self.assertEqual(svg.count(">0</text>"), 1)
-        self.assertIn("demo", (self.root / "generated/recent.svg").read_text())
-        self.assertIn("2 day longest", (self.root / "README.md").read_text())
-        self.assertTrue((self.root / "generated/snake.gif").read_bytes().startswith(b"GIF89a"))
-        self.assertIn("<polyline", (self.root / "generated/codeforces.svg").read_text())
+    def test_activity_snapshot(self):
+        self.build({"github": fixture()})
+        svg = (self.root / "generated/activity-mix.svg").read_text()
+        self.assertIn("Commits", svg)
+        self.assertIn(">9</text>", svg)
+        readme_text = (self.root / "README.md").read_text()
+        self.assertIn("2 day longest", readme_text)
+        self.assertIn("Cached 2026-12-16 UTC", readme_text)
+        self.assertIn("Top languages · `Python`", readme_text)
 
     def test_streak_counters_and_gap(self):
         calendar = fixture()["data"]["activity"]["contributionCalendar"]
@@ -110,8 +98,8 @@ class DashboardTests(unittest.TestCase):
 
     def test_stale_and_empty_snapshots_on_failure(self):
         directory = self.root / "data"
-        with patch.object(collect, "codeforces", side_effect=ValueError("private reply")):
-            first = collect.snapshot(directory, "codeforces", lambda: collect.codeforces("demo"), True)
+        with patch.object(collect, "github", side_effect=ValueError("private reply")):
+            first = collect.snapshot(directory, "github", lambda: collect.github("demo"), True)
         self.assertEqual(first["data"], {})
         previous = fixture()
         collect.write_json(directory / "live/github.json", previous)
@@ -121,22 +109,11 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(previous["data"], stale["data"])
         self.assertNotIn("private reply", json.dumps(stale))
 
-    def test_codeforces_rate_spacing(self):
-        with (patch.object(collect, "request", side_effect=[
-            {"status": "OK", "result": [{"rating": 840}]},
-            {"status": "OK", "result": [{"newRating": 840, "ratingUpdateTimeSeconds": 10}]},
-        ]) as request, patch.object(collect.time, "sleep") as sleep):
-            data = collect.codeforces("_harsha")
-        sleep.assert_called_once_with(2)
-        self.assertEqual(data["contest_count"], 1)
-        self.assertTrue(all(call.kwargs["minimum_delay"] == 2 for call in request.call_args_list))
-
     def test_svg_escapes_untrusted_text_and_blocks_network_elements(self):
         card = render.Card(self.settings["design"], "Test <title>", 130)
         card.text('<script>alert("hello")</script>', 10, 70)
         self.assertIn("&lt;script&gt;", tostring(card.svg, encoding="unicode"))
-        self.build({name: collect.cached(self.root / "data", name)
-                    for name in ("github", "codeforces", "leetcode")})
+        self.build({"github": collect.cached(self.root / "data", "github")})
         card.shape("image", href="https://example.com/pixel")
         card.write(self.root / "generated/bad.svg")
         with self.assertRaises(ValueError):

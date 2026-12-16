@@ -1,6 +1,0 @@
-[
-  {"repo":"ThereIsSomething/Signal","number":2,"title":"Signal","summary":"Integrated the landing page and moved the dashboard to /dashboard.","status":"Merged"},
-  {"repo":"Prasannajaga/food-waste-management","number":4,"title":"Food Waste Management","summary":"Set up Sequelize and PostgreSQL.","status":"Merged"},
-  {"repo":"mrinal1224/Social-Media-A","number":23,"title":"Social Media A","summary":"Proposed a comment feature.","status":"Open"},
-  {"repo":"Scaler-Innovation-Labs/Excel_Clone_SST_OS","number":52,"title":"Excel Clone","summary":"Proposed formatting and cell-clear controls.","status":"Closed without merge"}
-]

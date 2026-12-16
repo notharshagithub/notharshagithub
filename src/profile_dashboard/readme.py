@@ -2,7 +2,7 @@ from .art import CONTACTS
 from .activity import contribution_stats, language_breakdown, recent_repositories
 
 
-def write(root, config, snapshots, has_animation):
+def write(root, config, snapshots):
     profile = config["profile"]
     github = "https://github.com/" + profile["github"]
     contacts = (f'**[Portfolio]({profile["portfolio"]})**　 ·　 [LinkedIn]({profile["linkedin"]})'
@@ -27,8 +27,6 @@ def write(root, config, snapshots, has_animation):
         slug = item["id"]
         url = github + "/" + item["repo"]
         static = f"generated/projects/{slug}.svg"
-        if "featured" not in item["sections"]:
-            continue
         motion(slug, item["name"], static, url)
         lines.extend([item["summary"] + " " + " ".join(item["points"]), "",
                       " · ".join(item["stack"]) + f"　 [Source ↗]({url}) · [Details]({static})"

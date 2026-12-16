@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from profile_dashboard.config import load
-from profile_dashboard.art import CONTACTS, banner, contact, showcase, section_art
+from profile_dashboard.art import CONTACTS, banner, contact, showcase, tools_banner
 
 
 def build(destination, draw, positions):
@@ -49,11 +49,9 @@ def main():
     animations = {"git-workflow": (lambda phase: banner(design, profile, phase), phases)}
     for key in CONTACTS:
         animations[key] = (lambda phase, key=key: contact(design, key, phase), phases)
-    for section in ("systems", "tools"):
-        animations[section] = (lambda phase, section=section: section_art(design, section, phase), phases)
+    animations["tools"] = (lambda phase: tools_banner(design, phase), phases)
     for name, item in projects.items():
-        if "featured" in item["sections"]:
-            animations[name] = (lambda phase, item=item: showcase(design, item, phase), phases)
+        animations[name] = (lambda phase, item=item: showcase(design, item, phase), phases)
 
     for card in requested or animations:
         name = "git-workflow" if card == "hero" else card
