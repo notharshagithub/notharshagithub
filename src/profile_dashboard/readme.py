@@ -22,17 +22,10 @@ def write(root, config, snapshots, has_animation):
     lines.extend([contacts, "", "I build software for Linux desktops, local networks and the web. "
                   "My projects also explore AI tools, distributed systems and infrastructure.", "",
                   "## Featured projects", ""])
-    systems = []
     for item in config["projects"]:
         slug = item["id"]
         url = github + "/" + item["repo"]
         static = f"generated/projects/{slug}.svg"
-        if "systems" in item["sections"]:
-            systems.append(
-                f'<strong><a href="{url}">{item["name"]} ↗</a></strong>'
-                f'<p>{item["summary"]}</p><p>{item["points"][0]}</p>'
-                f'<a href="{static}">View architecture →</a>'
-            )
         if "featured" not in item["sections"]:
             continue
         motion(slug, item["name"], static, url)
@@ -40,12 +33,6 @@ def write(root, config, snapshots, has_animation):
                       " · ".join(item["stack"]) + f"　 [Source ↗]({url}) · [Details]({static})"
                       + (f" · [Install guide]({url}/blob/main/docs/GUIDE.md)" if slug == "dock" else ""), ""])
 
-    motion("systems", "Systems and backend", "generated/systems.svg", github + "?tab=repositories")
-    lines.append('<table width="100%">')
-    for start in range(0, len(systems), 2):
-        cells = [f'<td width="50%" valign="top">{cell}</td>' for cell in systems[start:start+2]]
-        lines.append("<tr>" + "".join(cells) + "</tr>")
-    lines.extend(["</table>", ""])
     motion("tools", "Skills and tools", "generated/tools.svg", "generated/skills.svg")
     for index, (group, tools) in enumerate(config["skills"].items()):
         icon = f'<img src="generated/icons/{index}.svg" width="22" align="absmiddle" alt="">'

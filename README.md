@@ -24,13 +24,6 @@ A document analysis workflow for SEC filings and earnings-call transcripts. Sect
 
 TypeScript · Next.js · Supabase　 [Source ↗](https://github.com/notharshagithub/Signal) · [Details](generated/projects/signal.svg)
 
-<a href="https://github.com/notharshagithub?tab=repositories"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/systems.svg">  <img width="100%" src="generated/systems-motion.gif" alt="Systems and backend"></picture></a>
-
-<table width="100%">
-<tr><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/distributed_cache">Distributed Cache ↗</a></strong><p>A Java cache design with pluggable routing and LRU eviction.</p><p>Modulo routing is implemented. Consistent hashing and alternate eviction policies are design extensions.</p><a href="generated/projects/cache.svg">View architecture →</a></td><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/search-typeahead-system">Search Typeahead ↗</a></strong><p>An autocomplete service with a containerized multi-node cache.</p><p>An Express gateway routes cache requests and falls back to indexed SQLite.</p><a href="generated/projects/typeahead.svg">View architecture →</a></td></tr>
-<tr><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/rateLimiter">Rate Limiting ↗</a></strong><p>Fixed- and sliding-window policies for metering calls to external APIs.</p><p>A registry selects the policy at the outbound gateway.</p><a href="generated/projects/limiter.svg">View architecture →</a></td><td width="50%" valign="top"><strong><a href="https://github.com/notharshagithub/RideShare">RideShare ↗</a></strong><p>Ride request and acceptance flows with passenger and driver roles.</p><p>Spring Security handles JWT authentication.</p><a href="generated/projects/rides.svg">View architecture →</a></td></tr>
-</table>
-
 <a href="generated/skills.svg"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/tools.svg">  <img width="100%" src="generated/tools-motion.gif" alt="Skills and tools"></picture></a>
 
 <img src="generated/icons/0.svg" width="22" align="absmiddle" alt=""> **Languages**<br>
