@@ -1,7 +1,4 @@
-<a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="generated/hero.svg">
-  <img width="100%" src="generated/hero-motion.gif" alt="Harsha Shetty · Software Engineer">
-</picture></a>
+<a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/hero.svg">  <img width="100%" src="generated/hero-motion.gif" alt="Harsha Shetty · Software Engineer"></picture></a>
 
 **[Portfolio](https://portfolio-new-psi-snowy-30.vercel.app/)**　 ·　 [LinkedIn](https://www.linkedin.com/in/harsha-shetty-16b020314/)　 ·　 [Email](mailto:harshashetty256@gmail.com)
 
@@ -9,37 +6,25 @@ I build software for Linux desktops, local networks and the web. My projects als
 
 ## Featured projects
 
-<a href="https://github.com/notharshagithub/mac-dock"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/dock.svg">
-  <img width="100%" src="generated/dock-motion.gif" alt="COSMIC Glass Dock">
-</picture></a>
+<a href="https://github.com/notharshagithub/mac-dock"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/dock.svg">  <img width="100%" src="generated/dock-motion.gif" alt="COSMIC Glass Dock"></picture></a>
 
 A translucent, macOS-inspired dock for Pop!_OS and COSMIC Wayland. Hover magnification, pinned apps and idle hiding. Per-user installation with a published checksum and stock dock recovery.
 
 Python · GTK · Cairo · Wayland　 [Source ↗](https://github.com/notharshagithub/mac-dock) · [Details](generated/projects/dock.svg) · [Install guide](https://github.com/notharshagithub/mac-dock/blob/main/docs/GUIDE.md)
 
-<a href="https://github.com/notharshagithub/AETHER"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/aether.svg">
-  <img width="100%" src="generated/aether-motion.gif" alt="AETHER">
-</picture></a>
+<a href="https://github.com/notharshagithub/AETHER"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/aether.svg">  <img width="100%" src="generated/aether-motion.gif" alt="AETHER"></picture></a>
 
 A multithreaded HTTP/1.1 server for chat and media on a local network. Server-Sent Events stream updates to clients.
 
 Python · Sockets · Server-Sent Events　 [Source ↗](https://github.com/notharshagithub/AETHER) · [Details](generated/projects/aether.svg)
 
-<a href="https://github.com/notharshagithub/devops-final"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/taskboard.svg">
-  <img width="100%" src="generated/taskboard-motion.gif" alt="TaskBoard">
-</picture></a>
+<a href="https://github.com/notharshagithub/devops-final"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/taskboard.svg">  <img width="100%" src="generated/taskboard-motion.gif" alt="TaskBoard"></picture></a>
 
 A task manager with a tested API and a container-to-Kubernetes delivery pipeline. The delivery path includes CI, image scanning, Helm and observability.
 
 FastAPI · PostgreSQL · React · Kubernetes　 [Source ↗](https://github.com/notharshagithub/devops-final) · [Details](generated/projects/taskboard.svg)
 
-<a href="https://github.com/notharshagithub/Signal"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/signal.svg">
-  <img width="100%" src="generated/signal-motion.gif" alt="Signal Intelligence">
-</picture></a>
+<a href="https://github.com/notharshagithub/Signal"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/projects/signal.svg">  <img width="100%" src="generated/signal-motion.gif" alt="Signal Intelligence"></picture></a>
 
 A document analysis workflow for SEC filings and earnings-call transcripts. Sections, metrics and comparisons are surfaced in the analysis interface.
 

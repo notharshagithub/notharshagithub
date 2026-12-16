@@ -11,9 +11,9 @@ def write(root, config, snapshots, has_animation):
     def motion(name, title, static, target):
         gif = f"generated/{name}-motion.gif"
         if (root / gif).is_file():
-            lines.extend([f'<a href="{target}"><picture>',
-                          f'  <source media="(prefers-reduced-motion: reduce)" srcset="{static}">',
-                          f'  <img width="100%" src="{gif}" alt="{title}">',
+            lines.extend([f'<a href="{target}"><picture>'
+                          f'  <source media="(prefers-reduced-motion: reduce)" srcset="{static}">'
+                          f'  <img width="100%" src="{gif}" alt="{title}">'
                           '</picture></a>', ''])
         else:
             lines.extend([f"[![{title}]({static})]({target})", ""])
