@@ -50,26 +50,19 @@ TypeScript · Next.js · Supabase　 [Source ↗](https://github.com/notharshagi
 <img src="generated/icons/7.svg" width="22" align="absmiddle" alt=""> **Design & productivity**<br>
 `Notion` `Canva` `Adobe` `Framer`
 
-![GitHub activity and weekly contributions over the past year](generated/github-activity.svg)
+## Year in code
 
-<details>
-<summary>Activity breakdown</summary>
+![GitHub contributions by type](generated/activity-mix.svg)
 
-529 contributions · 1 day current streak · 6 day longest streak
+**60 public repositories** · 1 day current streak · 6 day longest streak
 
-446 commits · 20 pull requests · 2 reviews · 0 issues
+Peak day · **158 contributions** on 20 Jun 2026
 
-Busiest day · 2026-06-20 · 158 contributions
+Top languages · `Python` `JavaScript` `TypeScript`
 
-Top languages · Python, JavaScript, TypeScript
-
-</details>
+Updated 2026-12-16 UTC
 
 [All repositories](https://github.com/notharshagithub?tab=repositories) · [Static hero](generated/hero.svg)
-
-## Current focus
-
-Scalable backend patterns and system design · Distributed systems and caching · Open-source engineering · AI-assisted developer tooling
 
 ## Contact
 

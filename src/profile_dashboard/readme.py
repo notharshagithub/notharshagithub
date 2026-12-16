@@ -38,7 +38,7 @@ def write(root, config, snapshots, has_animation):
         icon = f'<img src="generated/icons/{index}.svg" width="22" align="absmiddle" alt="">'
         lines.extend([f'{icon} **{group}**<br>', " ".join(f"`{tool}`" for tool in tools), ""])
 
-    lines.extend(["![GitHub activity and weekly contributions over the past year](generated/github-activity.svg)", ""])
+    lines.extend(["## Year in code", "", "![GitHub contributions by type](generated/activity-mix.svg)", ""])
     data = snapshots["github"]["data"]
     if data.get("activity"):
         activity = data["activity"]
@@ -46,19 +46,16 @@ def write(root, config, snapshots, has_animation):
         stats = contribution_stats(calendar)
         day, count = stats["busiest"]
         languages = language_breakdown(recent_repositories(data.get("repositories", []), profile["github"]))
-        lines.extend(["<details>", "<summary>Activity breakdown</summary>", "",
-                      f'{calendar["totalContributions"]:,} contributions · '
-                      f'{stats["current"]} day current streak · {stats["longest"]} day longest streak', "",
-                      f'{activity["totalCommitContributions"]:,} commits · '
-                      f'{activity["totalPullRequestContributions"]:,} pull requests · '
-                      f'{activity["totalPullRequestReviewContributions"]:,} reviews · '
-                      f'{activity["totalIssueContributions"]:,} issues', ""])
+        stamp = snapshots["github"]
+        date = (stamp["fetched_at"] or "unknown")[:10]
+        source = "Cached" if stamp["stale"] else "Updated"
+        lines.extend([f'**{data["public_repositories"]} public repositories** · '
+                      f'{stats["current"]} day current streak · {stats["longest"]} day longest streak', ""])
         if day and count:
-            lines.extend([f"Busiest day · {day.isoformat()} · {count} contributions", ""])
+            lines.extend([f'Peak day · **{count} contributions** on {day:%d %b %Y}', ""])
         if languages:
-            lines.extend(["Top languages · " + ", ".join(name for name, _ in languages.most_common(3)), ""])
-        lines.extend(["</details>", ""])
+            lines.extend(["Top languages · " + " ".join(f"`{name}`" for name, _ in languages.most_common(3)), ""])
+        lines.extend([f"{source} {date} UTC", ""])
     lines.extend([f"[All repositories]({github}?tab=repositories) · [Static hero](generated/hero.svg)", "",
-                  "## Current focus", "", " · ".join(profile["focus"]), "",
                   "## Contact", "", "Build it, measure it, and make it easier to understand.", "", contacts, ""])
     (root / "README.md").write_text("\n".join(lines))

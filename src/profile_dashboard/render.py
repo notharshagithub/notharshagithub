@@ -1,4 +1,6 @@
-from .activity import contribution_stats, recent_repositories
+import math
+
+from .activity import recent_repositories
 from .design import FULL, TILE, Card, wrapped
 from .snake import animation
 from .art import section_art
@@ -129,37 +131,37 @@ def github_cards(design, snapshot, login):
 
     calendar = current["contributionCalendar"]
     weeks = calendar["weeks"][-53:]
-    stats = contribution_stats(calendar)
-    card = Card(design, "GitHub activity over the past year", 422, "mint")
-    card.text("GitHub activity", 40, 61, 36, weight=700)
-    card.text(freshness(snapshot), 840, 58, 19, "muted", anchor="end")
-    card.line(40, 86, 840, 86)
-    metrics = [
-        (calendar["totalContributions"], "Contributions", "mint"),
-        (data["public_repositories"], "Public repos", "blue"),
-        (stats["current"], "Streak · days", "violet"),
-        (stats["longest"], "Best · days", "rose"),
+    total = calendar["totalContributions"]
+    parts = [
+        ("Commits", current["totalCommitContributions"], "violet"),
+        ("Pull requests", current["totalPullRequestContributions"], "mint"),
+        ("Reviews", current["totalPullRequestReviewContributions"], "rose"),
+        ("Issues", current["totalIssueContributions"], "gold"),
     ]
-    for index, (number, label, color) in enumerate(metrics):
-        x = 40 + index * 205
-        card.text(value(number), x, 152, 44, color, 700)
-        card.text(label, x, 187, 22, "secondary")
-        if index:
-            card.line(x - 23, 115, x - 23, 186)
-    card.tag("Weekly contributions", 40, 248)
-    card.text("Past year", 840, 248, 20, "muted", anchor="end")
-    counts = [sum(day["contributionCount"] for day in week["contributionDays"]) for week in weeks]
-    peak = max(counts, default=0)
-    fill = card.gradient("weekly", [("0%", "mint", 1), ("50%", "blue", 1), ("100%", "violet", 1)])
-    for i, count in enumerate(counts):
-        x = 40 + (53 - len(counts) + i) * 15.1
-        card.rect(x, 272, 11, 90, "raised", 5)
-        if count:
-            height = max(5, round(90 * count / peak))
-            card.rect(x, 362 - height, 11, height, "rose" if count == peak else fill, 5)
-    if stats["days"]:
-        card.text(stats["days"][0][0].strftime("%d %b %Y"), 40, 397, 19, "muted")
-        card.text(stats["days"][-1][0].strftime("%d %b %Y"), 840, 397, 19, "muted", anchor="end")
+    counted = sum(n for _, n, _ in parts)
+    if total > counted:
+        parts.append(("Other contributions", total - counted, "blue"))
+    card = Card(design, "Contributions by type over the past year", 380, panel=False)
+    field = card.gradient("twilight", [("0%", "#221943", 1), ("100%", "#07192b", 1)])
+    card.rect(1, 1, 878, 378, field, 26, "border")
+    card.shape("circle", cx=189, cy=190, r=150, fill="none", stroke="border", stroke_dasharray="2 7")
+    card.shape("circle", cx=189, cy=190, r=125, fill="background", stroke="raised", stroke_width=19)
+    circumference = math.tau * 125
+    offset = 0
+    card.tag("Past year", 391, 58, "mint")
+    for i, (label, number, color) in enumerate(parts):
+        length = circumference * number / max(total, counted, 1)
+        if number:
+            card.shape("circle", cx=189, cy=190, r=125, fill="none", stroke=color,
+                       stroke_width=19, stroke_dasharray=f"{length:.3f} {circumference:.3f}",
+                       stroke_dashoffset=round(-offset, 3), transform="rotate(-90 189 190)")
+        offset += length
+        y = 111 + i * 52
+        card.shape("circle", cx=401, cy=y-9, r=7, fill=color)
+        card.text(label, 426, y, 26, "secondary")
+        card.text(value(number), 826, y, 27, color, 700, anchor="end")
+    card.text(value(total), 189, 196, 54 if total < 10000 else 36, weight=700, anchor="middle")
+    card.text("contributions", 189, 233, 21, "secondary", anchor="middle")
     snake = Card(design, "Static contribution trail", 357, "mint", compact=True)
     snake.heading(freshness(snapshot), "Contribution trail")
     heatmap(snake, weeks, 190)
@@ -201,7 +203,7 @@ def render(root, config, snapshots):
     github, recent, snake, weeks = github_cards(design, snapshots["github"], profile["github"])
     cards = {
         "hero": hero(design, profile), "engineering": engineering(design), "skills": skills(design, config["skills"]),
-        "github-activity": github, "recent": recent, "snake": snake,
+        "activity-mix": github, "recent": recent, "snake": snake,
         "codeforces": competitive(design, "Codeforces", profile["codeforces"], snapshots["codeforces"], [
             ("rating", "Rating"), ("max_rating", "Peak rating"), ("contest_count", "Rated contests"),
             ("rank", "Rank"), ("max_rank", "Peak rank"),
