@@ -1,6 +1,8 @@
-<a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/hero.svg">  <img width="100%" src="generated/hero-motion.gif" alt="Harsha Shetty · Software Engineer"></picture></a>
+<a href="https://portfolio-new-psi-snowy-30.vercel.app/"><picture>  <source media="(prefers-reduced-motion: reduce)" srcset="generated/hero.svg">  <img width="100%" src="generated/hero-motion.gif" alt="Harsha Shetty · Software Engineer — search suggestions for lap"></picture></a>
 
 **[Portfolio](https://portfolio-new-psi-snowy-30.vercel.app/)**　 ·　 [LinkedIn](https://www.linkedin.com/in/harsha-shetty-16b020314/)　 ·　 [Email](mailto:harshashetty256@gmail.com)
+
+> *“Good software makes the next step obvious.”*
 
 I build software for Linux desktops, local networks and the web. My projects also explore AI tools, distributed systems and infrastructure.
 

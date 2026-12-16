@@ -3,8 +3,8 @@ import math
 from .activity import recent_repositories
 from .design import FULL, TILE, Card, wrapped
 from .snake import animation
-from .art import CONTACTS, contact, section_art
-from .visuals import deployment_path, dock, hero, lan_traffic, project_flow
+from .art import CONTACTS, banner, contact, section_art
+from .visuals import deployment_path, dock, lan_traffic, project_flow
 
 ANIMATED_PROJECTS = {"aether": lan_traffic, "taskboard": deployment_path}
 
@@ -202,7 +202,7 @@ def render(root, config, snapshots):
     design, profile = config["design"], config["profile"]
     github, recent, snake, weeks = github_cards(design, snapshots["github"], profile["github"])
     cards = {
-        "hero": hero(design, profile), "engineering": engineering(design), "skills": skills(design, config["skills"]),
+        "hero": banner(design, profile), "engineering": engineering(design), "skills": skills(design, config["skills"]),
         "activity-mix": github, "recent": recent, "snake": snake,
         "codeforces": competitive(design, "Codeforces", profile["codeforces"], snapshots["codeforces"], [
             ("rating", "Rating"), ("max_rating", "Peak rating"), ("contest_count", "Rated contests"),

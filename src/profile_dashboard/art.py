@@ -13,23 +13,41 @@ def panel(design, title, accent, height):
     return card
 
 
-def banner(design, profile, phase=0):
+def banner(design, profile, phase=None):
     card = panel(design, profile["name"], "violet", 326)
-    ribbon = card.gradient("silk", [("0%", "mint", 1), ("43%", "#749aff", 1),
-                                    ("72%", "#bc80ff", 1), ("100%", "rose", 1)])
-    for i in range(24):
-        points = []
-        for x in range(440, 875, 5):
-            u = (x - 440) / 430
-            t = math.tau * u + phase
-            y = 163 + 61 * math.sin(t + i * .066) + (i-12) * 4.6 * math.cos(t * 2 - i * .028)
-            points.append(f"{x},{y:.1f}")
-        card.shape("polyline", points=" ".join(points), fill="none", stroke=ribbon,
-                   stroke_width=1.65, opacity=.34 + .6 * i / 24)
     card.tag(profile["role"], 42, 70, "mint")
-    card.text(profile["name"], 40, 151, 49, weight=700)
+    card.text(profile["name"], 40, 151, 47, weight=700)
     card.text("Builder · Problem solver", 42, 205, 25, "secondary")
     card.text("@" + profile["github"], 42, 271, 20, "violet", mono=True)
+
+    # Show a debounced prefix lookup, with the complete result as the still.
+    progress = 0.85 if phase is None else phase
+    prefix = "lap"[:min(3, 1 + int(progress * 10))]
+    card.rect(469, 38, 373, 250, "background", 20, "border")
+    card.tag("Search typeahead", 495, 78, "violet")
+    card.rect(493, 99, 325, 56, "raised", 12, "blue")
+    card.shape("circle", cx=521, cy=124, r=9, stroke="blue", stroke_width=3, fill="none")
+    card.shape("path", d="M528 131 l8 8", stroke="blue", stroke_width=3)
+    card.text(prefix, 554, 136, 26, mono=True)
+    if progress < .32:
+        card.rect(556 + len(prefix)*16, 113, 2, 28, "mint")
+    card.text("API", 496, 195, 18, "blue", 700)
+    card.text("Cache", 816, 195, 18, "mint", 700, anchor="end")
+    card.line(546, 189, 738, 189, "#506185")
+    if .32 <= progress < .68:
+        leg = (progress - .32) / .18
+        x = round(546 + 192 * (1 - abs(1-leg)))
+        color = "blue" if leg < 1 else "mint"
+        card.shape("circle", cx=x, cy=189, r=12, fill=color, opacity=.24)
+        card.shape("circle", cx=x, cy=189, r=5, fill=color)
+    if progress >= .68:
+        card.rect(493, 215, 325, 51, "#103138", 11)
+        card.text("lap", 512, 249, 25, "mint", 700, mono=True)
+        card.text("top", 557, 249, 25, "ink", mono=True)
+        card.shape("path", d="M787 231 v13 h-17 l6 -6 m-6 6 l6 6", stroke="mint",
+                   fill="none", stroke_width=2.5, stroke_linejoin="round")
+    else:
+        card.text("Typing…" if progress < .32 else "Finding matches…", 510, 248, 21, "muted")
     return card
 
 

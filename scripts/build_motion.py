@@ -1,7 +1,6 @@
 """Build optional profile GIFs from the same artwork as the static cards."""
 
 import argparse
-import math
 import subprocess
 import sys
 from pathlib import Path
@@ -47,7 +46,7 @@ def main():
     projects = {item["id"]: item for item in settings["projects"]}
     generated = ROOT / "generated"
     phases = [i / 48 for i in range(48)]
-    animations = {"hero": (lambda phase: banner(design, profile, phase * math.tau), phases)}
+    animations = {"hero": (lambda phase: banner(design, profile, phase), phases)}
     for key in CONTACTS:
         animations[key] = (lambda phase, key=key: contact(design, key, phase), phases)
     for section in ("systems", "tools"):
