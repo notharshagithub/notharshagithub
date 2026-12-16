@@ -1,5 +1,6 @@
-"""Build the optional hero and project GIFs from the same artwork as the SVGs."""
+"""Build optional profile GIFs from the same artwork as the static cards."""
 
+import argparse
 import math
 import subprocess
 import sys
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from profile_dashboard.config import load
+from profile_dashboard.render import ANIMATED_PROJECTS, project
 from profile_dashboard.visuals import dock, hero
 
 
@@ -36,14 +38,28 @@ def build(destination, draw, positions):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cards", nargs="*", metavar="CARD",
+                        help="Build only these cards. Defaults to all motion assets.")
+    requested = parser.parse_args().cards
     settings = load()
     design, profile = settings["design"], settings["profile"]
-    project = next(item for item in settings["projects"] if item["id"] == "dock")
+    projects = {item["id"]: item for item in settings["projects"]}
     generated = ROOT / "generated"
-    build(generated / "hero-motion.gif", lambda phase: hero(design, profile, phase),
-          [math.tau * i / 41 for i in range(42)])
-    build(generated / "dock-motion.gif", lambda phase: dock(design, project, phase),
-          [3 * (1 - math.cos(math.tau * i / 36)) for i in range(37)])
+    animations = {
+        "hero": (lambda phase: hero(design, profile, phase), [math.tau * i / 41 for i in range(42)]),
+        "dock": (lambda phase: dock(design, projects["dock"], phase),
+                 [3 * (1 - math.cos(math.tau * i / 36)) for i in range(37)]),
+    }
+    for name in ANIMATED_PROJECTS:
+        positions = [i / 32 for i in range(33)]
+        animations[name] = (lambda phase, name=name: project(design, projects[name], phase), positions)
+
+    for name in requested or animations:
+        if name not in animations:
+            parser.error(f"Unknown motion card: {name}")
+        draw, positions = animations[name]
+        build(generated / f"{name}-motion.gif", draw, positions)
 
 
 if __name__ == "__main__":

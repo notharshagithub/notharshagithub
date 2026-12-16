@@ -94,3 +94,46 @@ def project_flow(card, labels, y):
     for index in range(len(labels) - 1):
         x = 44 + (index + 1) * (792 + 20) / len(labels) - 10
         card.shape("circle", cx=x, cy=y + 32, r=3.4, fill=card.accent)
+
+
+def lan_traffic(card, y, phase):
+    """Show the HTTP exchange and events travelling in opposite directions."""
+    card.rect(44, y, 792, 106, "background", 16, "border")
+    lanes = (("HTTP request", 30, "blue", 1), ("SSE events", 76, "mint", -1))
+    for label, offset, color, direction in lanes:
+        line_y = y + offset
+        card.text(label, 64, line_y + 8, 24, color, 600)
+        start, end = (270, 798) if direction == 1 else (798, 270)
+        card.line(266, line_y, 800, line_y, "border")
+        for tick in range(282, 800, 37):
+            card.shape("circle", cx=tick, cy=line_y, r=2, fill="muted", opacity=.28)
+        card.shape("path",
+                   d=f"M{end - 6 * direction} {line_y - 6} L{end} {line_y} L{end - 6 * direction} {line_y + 6}",
+                   fill="none", stroke=color, stroke_width=2, stroke_linecap="round")
+        progress = max(0, min(1, phase * 2 - (direction == -1)))
+        head = start + (end - start) * progress
+        if 0 < progress < 1:
+            tail = head - direction * min(100, abs(head - start))
+            card.shape("line", x1=tail, x2=head, y1=line_y, y2=line_y,
+                       stroke=color, opacity=.7, stroke_width=3, stroke_linecap="round")
+            card.shape("circle", cx=head, cy=line_y, r=11, fill=color, opacity=.24)
+            card.shape("circle", cx=head, cy=line_y, r=5.5, fill=color)
+        elif progress == 1:
+            card.shape("line", x1=start, x2=end, y1=line_y, y2=line_y,
+                       stroke=color, opacity=.4, stroke_width=2)
+
+
+def deployment_path(card, y, phase):
+    """Light each delivery stage as the illustrated pipeline advances."""
+    card.rect(44, y, 792, 106, "background", 16, "border")
+    for i, (label, color) in enumerate((("Build image", "blue"), ("Scan image", "gold"), ("Deploy", "mint"))):
+        x = 62 + i * 257
+        progress = max(0, min(1, phase * 3 - i))
+        card.text(label, x, y + 39, 25, color if progress else "secondary", 600)
+        card.rect(x, y + 62, 226, 8, "raised", 4)
+        if progress:
+            card.rect(x, y + 62, round(226 * progress, 1), 8, color, 4)
+        if progress == 1:
+            card.shape("circle", cx=x + 210, cy=y + 30, r=13, fill=color, opacity=.22)
+            card.shape("path", d=f"M{x+204} {y+30} l4 4 l8 -8", stroke=color, fill="none",
+                       stroke_width=2.4, stroke_linecap="round", stroke_linejoin="round")

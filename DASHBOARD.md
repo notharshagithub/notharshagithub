@@ -9,7 +9,7 @@ PYTHONPATH=src python3 -m profile_dashboard
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The hero and dock use pre-rendered, single-play GIFs with static SVG links underneath. To rebuild motion artwork, install ImageMagick and the GDK Pixbuf SVG thumbnailer and run `python3 scripts/build_motion.py` before rebuilding the README. The daily refresh reuses these committed GIFs.
+The hero, dock, AETHER and TaskBoard use pre-rendered, single-play GIFs with static SVG links underneath. To rebuild motion artwork, install ImageMagick and the GDK Pixbuf SVG thumbnailer and run `python3 scripts/build_motion.py` before rebuilding the README. Pass card names to rebuild only those GIFs, for example `python3 scripts/build_motion.py aether taskboard`. The daily refresh reuses these committed GIFs.
 
 Edit the JSON files under `config/` to change profile copy, projects, capabilities, contribution links and design tokens. The generator writes the README and assets. It uses the standard library and has no third-party Python dependencies.
 

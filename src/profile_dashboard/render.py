@@ -3,7 +3,9 @@ import textwrap
 from .activity import contribution_stats, language_breakdown, recent_repositories
 from .design import Card
 from .snake import animation
-from .visuals import dock, hero, project_flow
+from .visuals import deployment_path, dock, hero, lan_traffic, project_flow
+
+ANIMATED_PROJECTS = {"aether": lan_traffic, "taskboard": deployment_path}
 
 SHADES = ("#1e2b4d", "#3d467f", "#625cd3", "#a69aff", "#5be8d0")
 PROJECT_STYLES = {
@@ -48,19 +50,25 @@ def engineering(design):
     return card
 
 
-def project(design, item):
+def project(design, item, phase=1):
     if item["id"] == "dock":
         return dock(design, item)
     accent, labels = PROJECT_STYLES.get(item["id"], ("violet", ()))
+    animated_flow = ANIMATED_PROJECTS.get(item["id"])
     summary_lines = textwrap.wrap(item["summary"], width=46, break_long_words=False, break_on_hyphens=False)
     detail_lines = textwrap.wrap(item["points"][0], width=49, break_long_words=False, break_on_hyphens=False)
     height = 280 + 39 * len(summary_lines) + 35 * len(detail_lines) + (73 if labels else 0)
+    if animated_flow:
+        height += 124
     card = Card(design, item["name"], height, accent)
     card.heading(item["category"], item["name"])
     y = card.paragraph(item["summary"], 44, 207, width=46, size=29, tone="ink")
     if labels:
         project_flow(card, labels, y + 4)
         y += 83
+    if animated_flow:
+        animated_flow(card, y + 4, phase)
+        y += 124
     card.paragraph(item["points"][0], 44, y + 11, width=49, size=25)
     card.tag(" / ".join(item["stack"]), 44, height - 29)
     return card

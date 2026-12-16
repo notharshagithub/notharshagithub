@@ -27,15 +27,14 @@ def write(root, config, snapshots, has_animation):
         for item in config["projects"]:
             if group not in item["sections"]:
                 continue
-            path = f'generated/projects/{item["id"]}.svg'
-            if item["id"] == "dock":
-                path = visual("dock", path)
+            static = f'generated/projects/{item["id"]}.svg'
+            path = visual(item["id"], static) if group == "featured" else static
             lines.extend([
                 f'### {item["name"]}', "",
                 f'![{item["name"]} — {item["summary"]}]({path})', "",
                 item["points"][0],
                 f' [View repository]({github}/{item["repo"]})'
-                + (" · [Static project card](generated/projects/dock.svg)" if item["id"] == "dock" else ""), "",
+                + (f" · [Static project card]({static})" if path != static else ""), "",
             ])
 
     section("Engineering snapshot", "engineering",

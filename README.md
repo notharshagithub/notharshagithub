@@ -21,17 +21,17 @@ Hover magnification, pinned apps and idle hiding.
 
 ### AETHER
 
-![AETHER — A multithreaded HTTP/1.1 server for chat and media on a local network.](generated/projects/aether.svg)
+![AETHER — A multithreaded HTTP/1.1 server for chat and media on a local network.](generated/aether-motion.gif)
 
 Server-Sent Events stream updates to clients.
- [View repository](https://github.com/notharshagithub/AETHER)
+ [View repository](https://github.com/notharshagithub/AETHER) · [Static project card](generated/projects/aether.svg)
 
 ### TaskBoard
 
-![TaskBoard — A task manager with a tested API and a container-to-Kubernetes delivery pipeline.](generated/projects/taskboard.svg)
+![TaskBoard — A task manager with a tested API and a container-to-Kubernetes delivery pipeline.](generated/taskboard-motion.gif)
 
 The delivery path includes CI, image scanning, Helm and observability.
- [View repository](https://github.com/notharshagithub/devops-final)
+ [View repository](https://github.com/notharshagithub/devops-final) · [Static project card](generated/projects/taskboard.svg)
 
 ### Signal Intelligence
 
