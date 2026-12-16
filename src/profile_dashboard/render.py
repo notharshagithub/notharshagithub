@@ -59,7 +59,7 @@ def project(design, item, phase=1):
     detail_lines = textwrap.wrap(item["points"][0], width=49, break_long_words=False, break_on_hyphens=False)
     height = 280 + 39 * len(summary_lines) + 35 * len(detail_lines) + (73 if labels else 0)
     if animated_flow:
-        height += 124
+        height += 132
     card = Card(design, item["name"], height, accent)
     card.heading(item["category"], item["name"])
     y = card.paragraph(item["summary"], 44, 207, width=46, size=29, tone="ink")
@@ -68,7 +68,7 @@ def project(design, item, phase=1):
         y += 83
     if animated_flow:
         animated_flow(card, y + 4, phase)
-        y += 124
+        y += 132
     card.paragraph(item["points"][0], 44, y + 11, width=49, size=25)
     card.tag(" / ".join(item["stack"]), 44, height - 29)
     return card

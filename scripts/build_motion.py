@@ -26,7 +26,8 @@ def build(destination, draw, positions):
             subprocess.run(["gdk-pixbuf-thumbnailer", "-s", "880", source, raster], check=True)
             frames.append(raster)
         palette = folder / "palette.png"
-        subprocess.run(["convert", frames[0], "+dither", "-colors", "255", palette], check=True)
+        samples = (frames[0], frames[len(frames) // 2], frames[-1])
+        subprocess.run(["convert", *samples, "+append", "+dither", "-colors", "255", palette], check=True)
         timeline = [
             arg for i, frame in enumerate(frames)
             for arg in ("-delay", "150" if i + 1 == len(frames) else "10", frame)
