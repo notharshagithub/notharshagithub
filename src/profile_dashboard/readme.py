@@ -19,7 +19,7 @@ def write(root, config, snapshots, has_animation):
         else:
             lines.extend([f"[![{title}]({static})]({target})", ""])
 
-    motion("hero", profile["name"] + " · Software Engineer — search suggestions for lap", "generated/hero.svg", profile["portfolio"])
+    motion("hero", profile["name"] + " · Software Engineer — Git workflow from feature branch to merge", "generated/hero.svg", profile["portfolio"])
     lines.extend([contacts, "", "> *“Good software makes the next step obvious.”*", "", "I build software for Linux desktops, local networks and the web. "
                   "My projects also explore AI tools, distributed systems and infrastructure.", "",
                   "## Featured projects", ""])

@@ -20,34 +20,46 @@ def banner(design, profile, phase=None):
     card.text("Builder · Problem solver", 42, 205, 25, "secondary")
     card.text("@" + profile["github"], 42, 271, 20, "violet", mono=True)
 
-    # Show a debounced prefix lookup, with the complete result as the still.
-    progress = 0.85 if phase is None else phase
-    prefix = "lap"[:min(3, 1 + int(progress * 10))]
-    card.rect(469, 38, 373, 250, "background", 20, "border")
-    card.tag("Search typeahead", 495, 78, "violet")
-    card.rect(493, 99, 325, 56, "raised", 12, "blue")
-    card.shape("circle", cx=521, cy=124, r=9, stroke="blue", stroke_width=3, fill="none")
-    card.shape("path", d="M528 131 l8 8", stroke="blue", stroke_width=3)
-    card.text(prefix, 554, 136, 26, mono=True)
-    if progress < .32:
-        card.rect(556 + len(prefix)*16, 113, 2, 28, "mint")
-    card.text("API", 496, 195, 18, "blue", 700)
-    card.text("Cache", 816, 195, 18, "mint", 700, anchor="end")
-    card.line(546, 189, 738, 189, "#506185")
-    if .32 <= progress < .68:
-        leg = (progress - .32) / .18
-        x = round(546 + 192 * (1 - abs(1-leg)))
-        color = "blue" if leg < 1 else "mint"
-        card.shape("circle", cx=x, cy=189, r=12, fill=color, opacity=.24)
-        card.shape("circle", cx=x, cy=189, r=5, fill=color)
-    if progress >= .68:
-        card.rect(493, 215, 325, 51, "#103138", 11)
-        card.text("lap", 512, 249, 25, "mint", 700, mono=True)
-        card.text("top", 557, 249, 25, "ink", mono=True)
-        card.shape("path", d="M787 231 v13 h-17 l6 -6 m-6 6 l6 6", stroke="mint",
-                   fill="none", stroke_width=2.5, stroke_linejoin="round")
-    else:
-        card.text("Typing…" if progress < .32 else "Finding matches…", 510, 248, 21, "muted")
+    # The still frame shows the completed merge. Motion traces the same path.
+    t = 1 if phase is None else phase
+    for x in range(467, 852, 19):
+        for y in range(44, 239, 19):
+            card.shape("circle", cx=x, cy=y, r=1, fill="blue", opacity=.25)
+    card.text("main", 475, 82, 21, "mint", mono=True)
+    card.text("feature", 611, 162, 20, "violet", mono=True)
+    card.shape("path", d="M478 108 H835", stroke="mint", stroke_width=4, fill="none")
+    route = "M540 108 C580 108 560 191 605 191 H710 C755 191 735 108 775 108"
+    card.shape("path", d=route, stroke="#464372", fill="none", stroke_width=4)
+    # Sample the two bends so the glow follows the branch at a steady speed.
+    points = []
+    for i in range(101):
+        u = i / 100
+        x = 540 + 65 * (3*u*(1-u)**2*.615 + 3*u*u*(1-u)*.308 + u**3)
+        points.append((x, 108 + 83*u*u*(3-2*u)))
+    middle = [(605+i, 191) for i in range(1,106)]
+    points += middle + [(1315-x, y) for x, y in reversed(points)]
+    progress = min(t/.28, 1) * 100 + min(max((t-.28)/.25, 0), 1) * 105
+    progress += min(max((t-.68)/.2, 0), 1) * 101
+    trace = points[:int(progress)+1]
+    if len(trace) > 1:
+        card.shape("polyline", points=" ".join(f"{x:.1f},{y:.1f}" for x,y in trace),
+                   fill="none", stroke="violet", stroke_width=5, stroke_linecap="round")
+    for x, y, at, color in ((478,108,0,"mint"), (540,108,0,"mint"), (657,108,0,"mint"),
+                            (605,191,.28,"violet"), (710,191,.53,"rose"), (775,108,.88,"mint")):
+        if t >= at:
+            card.shape("circle", cx=x, cy=y, r=10, fill="background", stroke=color, stroke_width=4)
+            card.shape("circle", cx=x, cy=y, r=4, fill=color)
+    x, y = trace[-1]
+    color = "mint" if t >= .88 else "violet"
+    for radius, opacity in ((25,.12), (16,.28), (7,1)):
+        card.shape("circle", cx=x, cy=y, r=radius, fill=color, opacity=opacity)
+    status = "Create branch"
+    for threshold, message in ((.28, "Commit changes"), (.53, "Run tests"), (.63, "Tests passed"),
+                               (.72, "Merge feature"), (.88, "Merged into main")):
+        if t >= threshold:
+            status = message
+    card.text("›", 494, 270, 32, "mint", 700)
+    card.text(status, 529, 269, 22, "ink", mono=True)
     return card
 
 
