@@ -1,4 +1,4 @@
-from .activity import contribution_stats, language_breakdown, recent_repositories
+from .activity import contribution_stats, recent_repositories
 from .design import FULL, TILE, Card, wrapped
 from .snake import animation
 from .art import section_art
@@ -130,37 +130,36 @@ def github_cards(design, snapshot, login):
     calendar = current["contributionCalendar"]
     weeks = calendar["weeks"][-53:]
     stats = contribution_stats(calendar)
-    day, count = stats["busiest"]
-    totals = language_breakdown(repos)
-    card = Card(design, "GitHub activity and past-year contribution calendar", 765, "mint")
-    card.heading(freshness(snapshot), "GitHub activity")
+    card = Card(design, "GitHub activity over the past year", 422, "mint")
+    card.text("GitHub activity", 40, 61, 36, weight=700)
+    card.text(freshness(snapshot), 840, 58, 19, "muted", anchor="end")
+    card.line(40, 86, 840, 86)
     metrics = [
-        (calendar["totalContributions"], "Past-year total"), (data["public_repositories"], "Public repos"),
-        (stats["current"], "Current streak"), (stats["longest"], "Longest streak"),
+        (calendar["totalContributions"], "Contributions", "mint"),
+        (data["public_repositories"], "Public repos", "blue"),
+        (stats["current"], "Streak · days", "violet"),
+        (stats["longest"], "Best · days", "rose"),
     ]
-    for index, (metric, label) in enumerate(metrics):
-        x = 44 + index * 200
-        color = ("mint", "blue", "violet", "rose")[index]
-        card.rect(x, 177, 193, 112, "raised", 14, "border")
-        card.text(value(metric), x + 12, 235, 38, color, 700)
-        card.text(label, x + 12, 269, FULL["label"], "secondary")
-    card.rect(34, 309, 812, 130, "background", 15, "border")
-    heatmap(card, weeks, 325)
-    card.text("Fewer contributions", 44, 468, FULL["label"], "muted")
-    card.text("More contributions", 836, 468, FULL["label"], "muted", anchor="end")
-    card.line(44, 488, 836, 488)
-    months = stats["months"]
-    maximum = max((n for _, n in months), default=0)
-    bars = card.gradient("activity-bars", [("0%", "violet", 1), ("100%", "mint", 1)])
-    for index, (month, total) in enumerate(months):
-        x = 44 + index * 60
-        band = round(total / maximum * 59) if maximum else 0
-        if band:
-            card.rect(x, 584 - band, 40, band, bars, 4)
-        card.text(month[5:], x + 20, 610, FULL["label"], "muted", mono=True, anchor="middle")
-    busy = f"{day.isoformat()} · {count} contributions" if day and count else "—"
-    card.text("Busiest day  " + busy, 44, 663, FULL["body"])
-    card.text("Top languages  " + ", ".join(name for name, _ in totals.most_common(3)), 44, 708, FULL["body"])
+    for index, (number, label, color) in enumerate(metrics):
+        x = 40 + index * 205
+        card.text(value(number), x, 152, 44, color, 700)
+        card.text(label, x, 187, 22, "secondary")
+        if index:
+            card.line(x - 23, 115, x - 23, 186)
+    card.tag("Weekly contributions", 40, 248)
+    card.text("Past year", 840, 248, 20, "muted", anchor="end")
+    counts = [sum(day["contributionCount"] for day in week["contributionDays"]) for week in weeks]
+    peak = max(counts, default=0)
+    fill = card.gradient("weekly", [("0%", "mint", 1), ("50%", "blue", 1), ("100%", "violet", 1)])
+    for i, count in enumerate(counts):
+        x = 40 + (53 - len(counts) + i) * 15.1
+        card.rect(x, 272, 11, 90, "raised", 5)
+        if count:
+            height = max(5, round(90 * count / peak))
+            card.rect(x, 362 - height, 11, height, "rose" if count == peak else fill, 5)
+    if stats["days"]:
+        card.text(stats["days"][0][0].strftime("%d %b %Y"), 40, 397, 19, "muted")
+        card.text(stats["days"][-1][0].strftime("%d %b %Y"), 840, 397, 19, "muted", anchor="end")
     snake = Card(design, "Static contribution trail", 357, "mint", compact=True)
     snake.heading(freshness(snapshot), "Contribution trail")
     heatmap(snake, weeks, 190)
