@@ -7,9 +7,12 @@ def link(label, url):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
-def tile(title, path, alt, body="", width=420):
+def tile(title, path, alt, body="", width=390, motion=None):
     href = escape(path, quote=True)
     image = f'<img src="{href}" width="{width}" alt="{escape(alt, quote=True)}">'
+    if motion:
+        gif = escape(motion, quote=True)
+        image = f'<picture><source media="(min-width: 950px)" srcset="{gif}">{image}</picture>'
     return f'<h3>{escape(title)}</h3><a href="{href}">{image}</a>{body}'
 
 
@@ -46,14 +49,19 @@ def write(root, config, snapshots, has_animation):
             "",
         ])
 
-    def project(item, featured=False, width=420):
+    def project(item, featured=False, width=390):
         static = f'generated/projects/{item["id"]}.svg'
         path = visual(item["id"], static) if featured else static
         alt = f'{item["name"]} — {item["summary"]}'
         links = link("View repository", f'{github}/{item["repo"]}')
+        motion = None
         if path != static:
+            if width < 880:
+                motion, path = path, static
+                links += " · " + link("Play animation", motion)
             links += " · " + link("Static project card", static)
-        return tile(item["name"], path, alt, f'<p>{escape(item["points"][0])}</p><p>{links}</p>', width)
+        return tile(item["name"], path, alt, f'<p>{escape(item["points"][0])}</p><p>{links}</p>',
+                    width, motion)
 
     def project_rows(items, featured=False):
         for i in range(0, len(items), 2):
@@ -132,12 +140,12 @@ def write(root, config, snapshots, has_animation):
 
     repos = recent_repositories(data.get("repositories", []), profile["github"])
     recent = [
-        link(repo["nameWithOwner"], f'https://github.com/{repo["nameWithOwner"]}')
+        link(repo["name"], f'https://github.com/{repo["nameWithOwner"]}')
         + f' · {escape(repo["pushedAt"][:10])}'
         for repo in repos[:4]
     ]
     contributions = [
-        link(f'{c["repo"]} #{c["number"]}', f'https://github.com/{c["repo"]}/pull/{c["number"]}')
+        link(f'{c["title"]} #{c["number"]}', f'https://github.com/{c["repo"]}/pull/{c["number"]}')
         + f' · {escape(c["status"])}'
         for c in config["contributions"]
     ]

@@ -16,7 +16,7 @@ def check(root: Path, portfolio: str):
     if readme_path.stat().st_size >= 500 * 1024 or portfolio not in document:
         raise ValueError("README size or portfolio check failed")
     assets = set(re.findall(r"\]\((generated/[^)]+)\)", document))
-    assets.update(re.findall(r'(?:src|href)="(generated/[^"]+)"', document))
+    assets.update(re.findall(r'(?:src|srcset|href)="(generated/[^"]+)"', document))
     for path in sorted(assets):
         asset = root / path
         if not asset.is_file() or not asset.resolve().is_relative_to(root.resolve() / "generated"):
