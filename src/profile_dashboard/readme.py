@@ -1,4 +1,27 @@
+from html import escape
+
 from .activity import contribution_stats, recent_repositories
+
+
+def link(label, url):
+    return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+
+
+def tile(title, path, alt, body="", width=420):
+    href = escape(path, quote=True)
+    image = f'<img src="{href}" width="{width}" alt="{escape(alt, quote=True)}">'
+    return f'<h3>{escape(title)}</h3><a href="{href}">{image}</a>{body}'
+
+
+def pair(left, right):
+    return (
+        '<table width="100%">\n'
+        '  <tr>\n'
+        f'    <td width="50%" valign="top">{left}</td>\n'
+        f'    <td width="50%" valign="top">{right}</td>\n'
+        '  </tr>\n'
+        '</table>'
+    )
 
 
 def write(root, config, snapshots, has_animation):
@@ -12,6 +35,37 @@ def write(root, config, snapshots, has_animation):
         animation = f"generated/{name}-motion.gif"
         return animation if (root / animation).is_file() else static
 
+    def section(title, name, alt):
+        lines.extend([f"## {title}", "", f"![{alt}](generated/{name}.svg)", ""])
+
+    def centered(title, name, alt, width):
+        path = f"generated/{name}.svg"
+        lines.extend([
+            f"## {title}", "",
+            f'<p align="center"><a href="{path}"><img src="{path}" width="{width}" alt="{escape(alt)}"></a></p>',
+            "",
+        ])
+
+    def project(item, featured=False, width=420):
+        static = f'generated/projects/{item["id"]}.svg'
+        path = visual(item["id"], static) if featured else static
+        alt = f'{item["name"]} — {item["summary"]}'
+        links = link("View repository", f'{github}/{item["repo"]}')
+        if path != static:
+            links += " · " + link("Static project card", static)
+        return tile(item["name"], path, alt, f'<p>{escape(item["points"][0])}</p><p>{links}</p>', width)
+
+    def project_rows(items, featured=False):
+        for i in range(0, len(items), 2):
+            left = project(items[i], featured)
+            if i + 1 < len(items):
+                lines.extend([pair(left, project(items[i + 1], featured)), ""])
+            else:
+                lines.extend([f'<table align="center"><tr><td>{left}</td></tr></table>', ""])
+
+    def bullets(values):
+        return "<ul>" + "".join(f"<li>{value}</li>" for value in values) + "</ul>"
+
     lines = [
         f'# {profile["name"]}', "",
         f"![Harsha Shetty, Software Engineer and builder]({visual('hero', 'generated/hero.svg')})", "",
@@ -19,36 +73,29 @@ def write(root, config, snapshots, has_animation):
         "[Featured work](#featured-projects) · [Systems](#systems-and-backend-engineering)"
         " · [GitHub activity](#github-engineering-activity) · [Static hero](generated/hero.svg)", "",
     ]
-
-    def section(title, name, alt):
-        lines.extend([f"## {title}", "", f"![{alt}](generated/{name}.svg)", ""])
-
-    def projects(group):
-        for item in config["projects"]:
-            if group not in item["sections"]:
-                continue
-            static = f'generated/projects/{item["id"]}.svg'
-            path = visual(item["id"], static) if group == "featured" else static
-            lines.extend([
-                f'### {item["name"]}', "",
-                f'![{item["name"]} — {item["summary"]}]({path})', "",
-                item["points"][0],
-                f' [View repository]({github}/{item["repo"]})'
-                + (f" · [Static project card]({static})" if path != static else ""), "",
-            ])
-
     section("Engineering snapshot", "engineering",
             "Systems, backend, web products, AI tools and delivery pipelines")
     lines.extend(["## Featured projects", ""])
-    projects("featured")
-
-    section("Open-source engineering", "open-source",
-            "COSMIC Glass Dock includes per-user installation and stock dock recovery")
-    lines.extend([f"[Source, installer and documentation]({github}/mac-dock) · "
-                  f"[User guide]({github}/mac-dock/blob/main/docs/GUIDE.md)", ""])
+    featured = [item for item in config["projects"] if "featured" in item["sections"]]
+    dock = next((item for item in featured if item["id"] == "dock"), None)
+    if dock:
+        lines.extend([project(dock, featured=True, width=880), ""])
+    featured = [item for item in featured if item is not dock]
+    open_source = tile(
+        "Open-source engineering", "generated/open-source.svg",
+        "COSMIC Glass Dock includes per-user installation and stock dock recovery",
+        "<p>" + link("Source, installer and documentation", f"{github}/mac-dock") + " · "
+        + link("User guide", f"{github}/mac-dock/blob/main/docs/GUIDE.md") + "</p>",
+    )
+    if len(featured) % 2:
+        project_rows(featured[:-1], featured=True)
+        lines.extend([pair(project(featured[-1], featured=True), open_source), ""])
+    else:
+        project_rows(featured, featured=True)
+        lines.extend([open_source, ""])
 
     lines.extend(["## Systems and backend engineering", ""])
-    projects("systems")
+    project_rows([item for item in config["projects"] if "systems" in item["sections"]])
 
     section("Technical capabilities", "skills", "Tools and technologies by engineering discipline")
     lines.extend(["<details>", "<summary>Read technologies as text</summary>", ""])
@@ -72,34 +119,48 @@ def write(root, config, snapshots, has_animation):
         ])
     lines.extend([f"[Explore GitHub repositories]({github}?tab=repositories)", ""])
 
-    lines.extend(["## Competitive programming", "",
-                  "![Codeforces rating and contest history](generated/codeforces.svg)", "",
-                  f'[Codeforces profile](https://codeforces.com/profile/{profile["codeforces"]})', "",
-                  "![LeetCode solved and contest snapshot](generated/leetcode.svg)", "",
-                  f'[LeetCode profile](https://leetcode.com/u/{profile["leetcode"]}/) · Best-effort public snapshot', ""])
+    codeforces = tile(
+        "Codeforces", "generated/codeforces.svg", "Codeforces rating and contest history",
+        '<p>' + link("Codeforces profile", f'https://codeforces.com/profile/{profile["codeforces"]}') + "</p>",
+    )
+    leetcode = tile(
+        "LeetCode", "generated/leetcode.svg", "LeetCode solved and contest snapshot",
+        '<p>' + link("LeetCode profile", f'https://leetcode.com/u/{profile["leetcode"]}/')
+        + " · Best-effort public snapshot</p>",
+    )
+    lines.extend(["## Competitive programming", "", pair(codeforces, leetcode), ""])
 
-    section("Recent engineering activity", "recent", "Recently pushed public repositories")
     repos = recent_repositories(data.get("repositories", []), profile["github"])
-    for repo in repos[:4]:
-        slug = repo["nameWithOwner"]
-        # Names come from GitHub GraphQL. Construct destination with a fixed host.
-        lines.append(f'- [{slug}](https://github.com/{slug}) · {repo["pushedAt"][:10]}')
-    if repos:
-        lines.append("")
+    recent = [
+        link(repo["nameWithOwner"], f'https://github.com/{repo["nameWithOwner"]}')
+        + f' · {escape(repo["pushedAt"][:10])}'
+        for repo in repos[:4]
+    ]
+    contributions = [
+        link(f'{c["repo"]} #{c["number"]}', f'https://github.com/{c["repo"]}/pull/{c["number"]}')
+        + f' · {escape(c["status"])}'
+        for c in config["contributions"]
+    ]
+    lines.extend([
+        "## Recent activity and contributions", "",
+        pair(
+            tile("Recent engineering activity", "generated/recent.svg",
+                 "Recently pushed public repositories", bullets(recent) if recent else ""),
+            tile("External contributions", "generated/contributions.svg",
+                 "Verified pull requests in other repositories", bullets(contributions)),
+        ), "",
+    ])
 
-    section("External contributions", "contributions", "Verified pull requests in other repositories")
-    for contribution in config["contributions"]:
-        repo, number = contribution["repo"], contribution["number"]
-        status = contribution["status"]
-        lines.append(f"- [{repo} #{number}](https://github.com/{repo}/pull/{number}) · {status}")
-    lines.append("")
-
-    section("Current focus", "roadmap",
-            "System design, distributed systems, programming, open source and AI-assisted tooling")
-    section("Contribution snake", "snake", "Static contribution trail")
-    if has_animation:
-        lines.extend(["[Open the contribution snake animation](generated/snake.gif)", ""])
-
-    section("Contact", "closing", "Harsha Shetty, software engineer")
+    snake_link = "<p>" + link("Open the contribution snake animation", "generated/snake.gif") + "</p>"
+    lines.extend([
+        "## Current focus and contribution snake", "",
+        pair(
+            tile("Current focus", "generated/roadmap.svg",
+                 "System design, distributed systems, programming, open source and AI-assisted tooling"),
+            tile("Contribution snake", "generated/snake.svg", "Static contribution trail",
+                 snake_link if has_animation else ""),
+        ), "",
+    ])
+    centered("Contact", "closing", "Harsha Shetty, software engineer", 520)
     lines.extend([f"{portfolio} · {linkedin} · {email}", ""])
     (root / "README.md").write_text("\n".join(lines))

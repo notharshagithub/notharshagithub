@@ -37,16 +37,16 @@ def value(metric):
 
 
 def engineering(design):
-    card = Card(design, "Engineering snapshot", 332, "violet")
-    card.heading("Engineering snapshot", "What I build")
+    card = Card(design, "Engineering snapshot", 204, "violet")
+    card.text("What I build", 44, 70, 42, weight=700)
     domains = (
         ("Systems", "violet"), ("Web", "blue"), ("AI", "rose"), ("Infrastructure", "mint"),
     )
     for i, (name, color) in enumerate(domains):
         x = 44 + i * 201
-        card.rect(x, 191, 188, 90, "raised", 16, "border")
-        card.rect(x + 15, 208, 23, 4, color, 2)
-        card.text(name, x + 15, 254, 26, "ink", 700)
+        card.rect(x, 95, 188, 78, "raised", 16, "border")
+        card.rect(x + 15, 110, 23, 4, color, 2)
+        card.text(name, x + 15, 149, 26, "ink", 700)
     return card
 
 
@@ -60,7 +60,7 @@ def project(design, item, phase=1):
     height = 280 + 39 * len(summary_lines) + 35 * len(detail_lines) + (73 if labels else 0)
     if animated_flow:
         height += 132
-    card = Card(design, item["name"], height, accent)
+    card = Card(design, item["name"], max(height, 635 if animated_flow else 510), accent)
     card.heading(item["category"], item["name"])
     y = card.paragraph(item["summary"], 44, 207, width=46, size=29, tone="ink")
     if labels:
@@ -70,7 +70,7 @@ def project(design, item, phase=1):
         animated_flow(card, y + 4, phase)
         y += 132
     card.paragraph(item["points"][0], 44, y + 11, width=49, size=25)
-    card.tag(" / ".join(item["stack"]), 44, height - 29)
+    card.tag(" / ".join(item["stack"]), 44, card.height - 29)
     return card
 
 
@@ -88,8 +88,18 @@ def rows(design, tag, title, entries, accent="violet"):
 
 
 def skills(design, groups):
-    return rows(design, "Technical capabilities", "Tools & technologies",
-                [(group, " · ".join(items)) for group, items in groups.items()])
+    entries = list(groups.items())
+    card = Card(design, "Tools and technologies", 172 + 142 * ((len(entries) + 1) // 2))
+    card.heading("Technical capabilities", "Tools & technologies")
+    accents = ("violet", "blue", "mint", "rose", "gold")
+    for i, (group, items) in enumerate(entries):
+        x = 44 + i % 2 * 402
+        y = 173 + i // 2 * 142
+        color = accents[i % len(accents)]
+        card.rect(x, y, 388, 130, "raised", 15, "border")
+        card.text(group, x + 15, y + 32, 23, color, 700)
+        card.paragraph(" · ".join(items), x + 15, y + 61, width=34, size=20)
+    return card
 
 
 def github_cards(design, snapshot, login):
