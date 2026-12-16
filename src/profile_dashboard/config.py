@@ -24,7 +24,8 @@ def load(root=ROOT):
     design = config["design"]
     if design["width"] != 880:
         raise ValueError("Cards require an 880-unit canvas")
-    for key in ("background", "surface", "raised", "border", "ink", "secondary", "muted"):
+    for key in ("background", "surface", "raised", "border", "ink", "secondary", "muted",
+                "violet", "mint", "rose", "gold", "blue"):
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", design[key]):
             raise ValueError(f"Invalid color {key}")
 

@@ -149,7 +149,7 @@ class DashboardTests(unittest.TestCase):
             rgb = [int(color[i:i + 2], 16) / 255 for i in range(1, 6, 2)]
             channels = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
             return sum(v * weight for v, weight in zip(channels, (.2126, .7152, .0722)))
-        for token in ("ink", "secondary", "muted"):
+        for token in ("ink", "secondary", "muted", "mint", "blue", "violet", "rose", "gold"):
             ratio = (luminance(design[token]) + .05) / (luminance(design["raised"]) + .05)
             self.assertGreater(ratio, 4.5)
 

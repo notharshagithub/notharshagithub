@@ -3,8 +3,9 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 
 class Card:
-    def __init__(self, design, title, height):
+    def __init__(self, design, title, height, accent="violet", panel=True):
         self.design = design
+        self.accent = accent
         self.width = design["width"]
         self.height = height
         self.svg = Element("svg", {
@@ -13,12 +14,28 @@ class Card:
             "role": "img", "aria-label": title,
         })
         SubElement(self.svg, "title").text = title
-        self.rect(1, 1, self.width - 2, height - 2, "background", 24, "border")
+        self.defs = SubElement(self.svg, "defs")
+        if panel:
+            self.gradient("panel", [("0%", "surface", 1), ("100%", "background", 1)])
+            self.rect(1, 1, self.width - 2, height - 2, "url(#panel)", 28, "border")
+            self.rect(44, 1, 110, 3, accent, 1)
 
     def shape(self, tag, **attrs):
         clean = {key.replace("_", "-"): str(self.design.get(val, val) if isinstance(val, str) else val)
                  for key, val in attrs.items()}
         return SubElement(self.svg, tag, clean)
+
+    def gradient(self, name, stops, radial=False):
+        if radial:
+            element = SubElement(self.defs, "radialGradient", {"id": name})
+        else:
+            element = SubElement(self.defs, "linearGradient", {
+                "id": name, "x1": "0%", "x2": "100%", "y1": "0%", "y2": "100%",
+            })
+        for offset, color, opacity in stops:
+            SubElement(element, "stop", {"offset": offset, "stop-color": self.design.get(color, color),
+                                         "stop-opacity": str(opacity)})
+        return f"url(#{name})"
 
     def rect(self, x, y, width, height, fill, radius=0, stroke=None):
         attrs = {"stroke": stroke} if stroke else {}
@@ -32,8 +49,8 @@ class Card:
         self.shape("text", x=x, y=y, font_family=font, font_size=size, fill=tone,
                    font_weight=weight, text_anchor=anchor).text = str(value)
 
-    def tag(self, value, x=44, y=63, tone="muted"):
-        self.text(value.upper(), x, y, 26, tone, 400, mono=True)
+    def tag(self, value, x=44, y=63, tone=None):
+        self.text(value.upper(), x, y, 26, tone or self.accent, 400, mono=True)
 
     def paragraph(self, value, x, y, width=48, size=30, tone="secondary"):
         for line in textwrap.wrap(value, width=width, break_long_words=False, break_on_hyphens=False):
@@ -65,7 +82,7 @@ class Card:
                    round(y + height - ((value - low) / (high - low) if high != low else .5) * height, 2))
                   for i, value in enumerate(values)]
         self.shape("polyline", points=" ".join(f"{px},{py}" for px, py in points),
-                   fill="none", stroke="ink", stroke_width=3, stroke_linejoin="round")
+                   fill="none", stroke=self.accent, stroke_width=4, stroke_linejoin="round")
         self.shape("circle", cx=points[-1][0], cy=points[-1][1], r=5, fill="ink")
 
     def write(self, path):

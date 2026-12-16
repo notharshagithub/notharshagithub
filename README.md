@@ -1,8 +1,10 @@
 # Harsha Shetty
 
-![Harsha Shetty, Software Engineer and builder](generated/hero.svg)
+![Harsha Shetty, Software Engineer and builder](generated/hero-motion.gif)
 
 **[Portfolio website](https://portfolio-new-psi-snowy-30.vercel.app/)** · [LinkedIn](https://www.linkedin.com/in/harsha-shetty-16b020314/) · [Email](mailto:harshashetty256@gmail.com)
+
+[Featured work](#featured-projects) · [Systems](#systems-and-backend-engineering) · [GitHub activity](#github-engineering-activity) · [Static hero](generated/hero.svg)
 
 ## Engineering snapshot
 
@@ -12,10 +14,10 @@
 
 ### COSMIC Glass Dock
 
-![COSMIC Glass Dock — A translucent, macOS-inspired dock for Pop!_OS and COSMIC Wayland.](generated/projects/dock.svg)
+![COSMIC Glass Dock — A translucent, macOS-inspired dock for Pop!_OS and COSMIC Wayland.](generated/dock-motion.gif)
 
 Hover magnification, pinned apps and idle hiding.
- [View repository](https://github.com/notharshagithub/mac-dock)
+ [View repository](https://github.com/notharshagithub/mac-dock) · [Static project card](generated/projects/dock.svg)
 
 ### AETHER
 

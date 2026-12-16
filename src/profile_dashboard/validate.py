@@ -4,8 +4,10 @@ from xml.etree import ElementTree
 
 NS = "{http://www.w3.org/2000/svg}"
 MAX_SVG_BYTES = 200_000
+MAX_GIF_BYTES = 2_000_000
 SECRET = re.compile(r"(?:gh[pousr]_[0-9a-zA-Z]{20,}|github_pat_[\w]{20,}|AKIA[A-Z0-9]{16})")
-ALLOWED_ELEMENTS = {"svg", "title", "rect", "line", "text", "circle", "polyline"}
+ALLOWED_ELEMENTS = {"svg", "title", "rect", "line", "text", "circle", "polyline", "defs", "linearGradient",
+                    "radialGradient", "stop", "ellipse", "path", "polygon"}
 
 
 def check(root: Path, portfolio: str):
@@ -17,6 +19,11 @@ def check(root: Path, portfolio: str):
         asset = root / path
         if not asset.is_file() or not asset.resolve().is_relative_to(root.resolve() / "generated"):
             raise ValueError(f"Missing or invalid asset {path}")
+    for path in (root / "generated").glob("*.gif"):
+        with path.open("rb") as asset:
+            signature = asset.read(6)
+        if signature not in {b"GIF87a", b"GIF89a"} or path.stat().st_size > MAX_GIF_BYTES:
+            raise ValueError(f"Invalid or oversized GIF {path.name}")
     output = list((root / "generated").rglob("*.svg"))
     if not output:
         raise ValueError("No SVG output")
@@ -30,10 +37,15 @@ def check(root: Path, portfolio: str):
                 or not svg.get("aria-label") or not svg.findtext(NS + "title")
                 or svg.get("width") != "880" or not svg.get("height", "").isdigit()):
             raise ValueError(f"Invalid SVG root in {path.name}")
+        gradients = {node.get("id") for kind in ("linearGradient", "radialGradient")
+                     for node in svg.iter(NS + kind)}
         for node in svg.iter():
             if not node.tag.startswith(NS) or node.tag.removeprefix(NS) not in ALLOWED_ELEMENTS:
                 raise ValueError(f"Disallowed element in {path.name}")
             for name, val in node.attrib.items():
+                local_gradient = re.fullmatch(r"url\(#([a-z][a-z0-9-]*)\)", val)
+                if local_gradient and name in {"fill", "stroke"} and local_gradient[1] in gradients:
+                    continue
                 if (name.lower().startswith("on") or "href" in name.lower() or name == "style"
                         or re.search(r"https?://|javascript:|url\s*\(", val, re.I)):
                     raise ValueError(f"Disallowed attribute in {path.name}")

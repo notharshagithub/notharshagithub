@@ -7,10 +7,17 @@ def write(root, config, snapshots, has_animation):
     portfolio = f'[Portfolio website]({profile["portfolio"]})'
     linkedin = f'[LinkedIn]({profile["linkedin"]})'
     email = f'[Email](mailto:{profile["email"]})'
+
+    def visual(name, static):
+        animation = f"generated/{name}-motion.gif"
+        return animation if (root / animation).is_file() else static
+
     lines = [
         f'# {profile["name"]}', "",
-        "![Harsha Shetty, Software Engineer and builder](generated/hero.svg)", "",
+        f"![Harsha Shetty, Software Engineer and builder]({visual('hero', 'generated/hero.svg')})", "",
         f"**{portfolio}** · {linkedin} · {email}", "",
+        "[Featured work](#featured-projects) · [Systems](#systems-and-backend-engineering)"
+        " · [GitHub activity](#github-engineering-activity) · [Static hero](generated/hero.svg)", "",
     ]
 
     def section(title, name, alt):
@@ -20,11 +27,15 @@ def write(root, config, snapshots, has_animation):
         for item in config["projects"]:
             if group not in item["sections"]:
                 continue
+            path = f'generated/projects/{item["id"]}.svg'
+            if item["id"] == "dock":
+                path = visual("dock", path)
             lines.extend([
                 f'### {item["name"]}', "",
-                f'![{item["name"]} — {item["summary"]}](generated/projects/{item["id"]}.svg)', "",
+                f'![{item["name"]} — {item["summary"]}]({path})', "",
                 item["points"][0],
-                f' [View repository]({github}/{item["repo"]})', "",
+                f' [View repository]({github}/{item["repo"]})'
+                + (" · [Static project card](generated/projects/dock.svg)" if item["id"] == "dock" else ""), "",
             ])
 
     section("Engineering snapshot", "engineering",

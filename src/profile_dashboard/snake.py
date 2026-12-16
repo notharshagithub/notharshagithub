@@ -1,7 +1,7 @@
 """A small, fixed-palette GIF encoder for offline contribution animation."""
 from struct import pack
 
-COLORS = ("080808", "29292a", "535354", "8d8d8f", "bebebe", "f4f4f2")
+COLORS = ("080e20", "1e2b4d", "3d467f", "625cd3", "a69aff", "5be8d0")
 WIDTH, HEIGHT = 220, 36
 
 
@@ -26,7 +26,7 @@ def animation(path, weeks):
     weeks = weeks[-53:]
     if not weeks:
         return
-    palette = bytes.fromhex("".join(COLORS + ("ffffff", "ffffff")))
+    palette = bytes.fromhex("".join(COLORS + ("b1ffec", "f4f7ff")))
     data = bytearray(b"GIF89a" + pack("<HHBBB", WIDTH, HEIGHT, 0xF2, 0, 0) + palette)
     for frame in range(len(weeks) + 4):
         pixels = bytearray(WIDTH * HEIGHT)
