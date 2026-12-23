@@ -1,17 +1,227 @@
 {
   "source": "github",
-  "fetched_at": "2026-12-22T09:02:11+00:00",
+  "fetched_at": "2026-12-23T08:51:59+00:00",
   "stale": false,
   "error": null,
   "data": {
     "public_repositories": 61,
     "repositories": [
       {
+        "nameWithOwner": "notharshagithub/distributed_cache",
+        "name": "distributed_cache",
+        "description": "Distributed cache in Java: consistent hashing, replication, failover, TTL and LRU/LFU eviction",
+        "url": "https://github.com/notharshagithub/distributed_cache",
+        "pushedAt": "2026-12-22T10:47:15Z",
+        "updatedAt": "2026-12-22T11:37:16Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "consistent-hashing"
+              }
+            },
+            {
+              "topic": {
+                "name": "distributed-cache"
+              }
+            },
+            {
+              "topic": {
+                "name": "distributed-systems"
+              }
+            },
+            {
+              "topic": {
+                "name": "java"
+              }
+            },
+            {
+              "topic": {
+                "name": "lru-cache"
+              }
+            },
+            {
+              "topic": {
+                "name": "replication"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 524,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/rateLimiter",
+        "name": "rateLimiter",
+        "description": "Thread-safe Java rate limiter with five algorithms and an HTTP server that returns 429 with Retry-After",
+        "url": "https://github.com/notharshagithub/rateLimiter",
+        "pushedAt": "2026-12-22T10:47:12Z",
+        "updatedAt": "2026-12-22T10:40:05Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "concurrency"
+              }
+            },
+            {
+              "topic": {
+                "name": "gcra"
+              }
+            },
+            {
+              "topic": {
+                "name": "java"
+              }
+            },
+            {
+              "topic": {
+                "name": "rate-limiter"
+              }
+            },
+            {
+              "topic": {
+                "name": "sliding-window"
+              }
+            },
+            {
+              "topic": {
+                "name": "system-design"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 46878,
+              "node": {
+                "name": "Java"
+              }
+            },
+            {
+              "size": 551,
+              "node": {
+                "name": "Shell"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nameWithOwner": "notharshagithub/search-typeahead-system",
+        "name": "search-typeahead-system",
+        "description": "Autocomplete over 130K queries: React, Node.js, consistent-hashed cache nodes, SQLite with batched writes",
+        "url": "https://github.com/notharshagithub/search-typeahead-system",
+        "pushedAt": "2026-12-22T10:47:09Z",
+        "updatedAt": "2026-12-22T10:40:03Z",
+        "homepageUrl": null,
+        "isFork": false,
+        "isArchived": false,
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "licenseInfo": {
+          "spdxId": "MIT"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "autocomplete"
+              }
+            },
+            {
+              "topic": {
+                "name": "caching"
+              }
+            },
+            {
+              "topic": {
+                "name": "consistent-hashing"
+              }
+            },
+            {
+              "topic": {
+                "name": "docker"
+              }
+            },
+            {
+              "topic": {
+                "name": "nodejs"
+              }
+            },
+            {
+              "topic": {
+                "name": "react"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 82533,
+              "node": {
+                "name": "JavaScript"
+              }
+            },
+            {
+              "size": 50205,
+              "node": {
+                "name": "Jupyter Notebook"
+              }
+            },
+            {
+              "size": 6739,
+              "node": {
+                "name": "CSS"
+              }
+            },
+            {
+              "size": 484,
+              "node": {
+                "name": "Dockerfile"
+              }
+            },
+            {
+              "size": 430,
+              "node": {
+                "name": "HTML"
+              }
+            }
+          ]
+        }
+      },
+      {
         "nameWithOwner": "notharshagithub/notharshagithub",
         "name": "notharshagithub",
         "description": "Config files for my GitHub profile.",
         "url": "https://github.com/notharshagithub/notharshagithub",
-        "pushedAt": "2026-12-21T09:03:20Z",
+        "pushedAt": "2026-12-22T09:02:22Z",
         "updatedAt": "2026-11-03T13:30:53Z",
         "homepageUrl": "https://github.com/notharshagithub",
         "isFork": false,
@@ -858,57 +1068,6 @@
         }
       },
       {
-        "nameWithOwner": "notharshagithub/search-typeahead-system",
-        "name": "search-typeahead-system",
-        "description": null,
-        "url": "https://github.com/notharshagithub/search-typeahead-system",
-        "pushedAt": "2026-06-22T05:44:51Z",
-        "updatedAt": "2026-06-22T05:44:55Z",
-        "homepageUrl": null,
-        "isFork": false,
-        "isArchived": false,
-        "stargazerCount": 0,
-        "forkCount": 0,
-        "licenseInfo": null,
-        "repositoryTopics": {
-          "nodes": []
-        },
-        "languages": {
-          "edges": [
-            {
-              "size": 76875,
-              "node": {
-                "name": "JavaScript"
-              }
-            },
-            {
-              "size": 50205,
-              "node": {
-                "name": "Jupyter Notebook"
-              }
-            },
-            {
-              "size": 6739,
-              "node": {
-                "name": "CSS"
-              }
-            },
-            {
-              "size": 484,
-              "node": {
-                "name": "Dockerfile"
-              }
-            },
-            {
-              "size": 430,
-              "node": {
-                "name": "HTML"
-              }
-            }
-          ]
-        }
-      },
-      {
         "nameWithOwner": "notharshagithub/BrowseIQ",
         "name": "BrowseIQ",
         "description": null,
@@ -1299,60 +1458,6 @@
               "size": 358,
               "node": {
                 "name": "HTML"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "nameWithOwner": "notharshagithub/distributed_cache",
-        "name": "distributed_cache",
-        "description": null,
-        "url": "https://github.com/notharshagithub/distributed_cache",
-        "pushedAt": "2026-04-06T12:07:06Z",
-        "updatedAt": "2026-04-06T12:07:09Z",
-        "homepageUrl": null,
-        "isFork": false,
-        "isArchived": false,
-        "stargazerCount": 0,
-        "forkCount": 0,
-        "licenseInfo": null,
-        "repositoryTopics": {
-          "nodes": []
-        },
-        "languages": {
-          "edges": [
-            {
-              "size": 17691,
-              "node": {
-                "name": "Java"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "nameWithOwner": "notharshagithub/rateLimiter",
-        "name": "rateLimiter",
-        "description": null,
-        "url": "https://github.com/notharshagithub/rateLimiter",
-        "pushedAt": "2026-04-06T11:51:35Z",
-        "updatedAt": "2026-04-06T11:51:38Z",
-        "homepageUrl": null,
-        "isFork": false,
-        "isArchived": false,
-        "stargazerCount": 0,
-        "forkCount": 0,
-        "licenseInfo": null,
-        "repositoryTopics": {
-          "nodes": []
-        },
-        "languages": {
-          "edges": [
-            {
-              "size": 29854,
-              "node": {
-                "name": "Java"
               }
             }
           ]
@@ -2335,12 +2440,12 @@
       }
     ],
     "activity": {
-      "totalCommitContributions": 452,
+      "totalCommitContributions": 502,
       "totalPullRequestContributions": 20,
       "totalPullRequestReviewContributions": 2,
       "totalIssueContributions": 0,
       "contributionCalendar": {
-        "totalContributions": 627,
+        "totalContributions": 677,
         "weeks": [
           {
             "contributionDays": [
@@ -4384,8 +4489,13 @@
               },
               {
                 "date": "2026-12-22",
-                "contributionCount": 0,
+                "contributionCount": 50,
                 "weekday": 2
+              },
+              {
+                "date": "2026-12-23",
+                "contributionCount": 0,
+                "weekday": 3
               }
             ]
           }
